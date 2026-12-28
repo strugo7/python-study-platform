@@ -1,6 +1,8 @@
 "use client";
 
+import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { motion } from "framer-motion";
+import MemoryDiagram, { type MemoryObject } from "@/components/memory/MemoryDiagram";
 import { fixCodeDirection, renderNewlines } from "@/utils/bidi";
 
 interface AnswerOption {
@@ -10,10 +12,14 @@ interface AnswerOption {
 }
 
 interface QuizQuestionProps {
+    title: string;
     questionNumber: number;
     totalQuestions: number;
     questionText: string;
     codeSnippet?: string[];
+    /** What the variables point to when the code ends; shown after checking. */
+    memory?: MemoryObject[];
+    concepts?: string[];
     options: AnswerOption[];
     selectedAnswer?: string;
     correctAnswer?: string;
@@ -24,11 +30,16 @@ interface QuizQuestionProps {
     onPreviousQuestion: () => void;
 }
 
+const HEBREW = /[\u0590-\u05FF]/;
+
 export default function QuizQuestion({
+    title,
     questionNumber,
     totalQuestions,
     questionText,
     codeSnippet,
+    memory,
+    concepts = [],
     options,
     selectedAnswer,
     correctAnswer,
@@ -38,222 +49,145 @@ export default function QuizQuestion({
     onNextQuestion,
     onPreviousQuestion,
 }: QuizQuestionProps) {
-    const progressPercentage = (questionNumber / totalQuestions) * 100;
     const isCorrect = selectedAnswer === correctAnswer;
+    const correctLabel = options.find((o) => o.id === correctAnswer)?.label;
+    const isLast = questionNumber === totalQuestions;
+    const nextLabel = !showFeedback ? "לבדוק את התשובה" : isLast ? "לתוצאות" : "לשאלה הבאה";
 
     return (
-        <div className="min-h-screen flex flex-col">
-            {/* Progress Section */}
-            <div className="mb-10 max-w-3xl mx-auto w-full px-6 pt-8">
-                <div className="flex justify-between items-end mb-3">
-                    <div className="flex flex-col gap-1">
-                        <span className="text-primary text-xs font-bold tracking-widest uppercase font-display">
-                            מבחן הסמכה: יסודות פייתון
-                        </span>
-                        <h2 className="text-2xl font-bold text-on-surface font-display">
-                            שאלה {questionNumber} מתוך {totalQuestions}
-                        </h2>
-                    </div>
-                    <span className="text-on-surface-variant text-sm font-medium">
-                        {Math.round(progressPercentage)}% הושלמו
-                    </span>
-                </div>
-                <div className="h-1.5 w-full rounded-full overflow-hidden" style={{ background: 'var(--surface-container-highest)' }}>
-                    <motion.div
-                        className="h-full gradient-cta rounded-full"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${progressPercentage}%` }}
-                        transition={{ duration: 0.5 }}
+        <main className="flex-1 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-16">
+            <div className="flex items-baseline justify-between gap-4 mb-3 text-on-surface-variant">
+                <span className="font-bold text-on-surface">{title}</span>
+                <span>שאלה {questionNumber} מתוך {totalQuestions}</span>
+            </div>
+            <div aria-hidden="true" className="flex gap-1 mb-10">
+                {Array.from({ length: totalQuestions }, (_, i) => (
+                    <span
+                        key={i}
+                        className={`h-2 flex-1 rounded-xs ${
+                            i + 1 < questionNumber ? "bg-info" : i + 1 === questionNumber ? "bg-primary" : "bg-surface-container-highest"
+                        }`}
                     />
-                </div>
+                ))}
             </div>
 
-            {/* Main Content */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-7xl mx-auto w-full px-6">
-                {/* Question & Code Column */}
-                <div className="lg:col-span-7 flex flex-col gap-6">
-                    {/* Question Card — surface-container-high, no border */}
-                    <div className="rounded-2xl p-7" style={{ background: 'var(--surface-container-high)' }}>
-                        <p className="text-lg text-on-surface leading-relaxed mb-6">
-                            {questionText}
-                        </p>
+            <div className="grid lg:grid-cols-2 items-start gap-8 lg:gap-12">
+                <div className="min-w-0 flex flex-col gap-4">
+                    <h1
+                        className={`font-display font-black leading-tight text-on-surface mb-2 ${
+                            questionText.length <= 32 ? "text-4xl lg:text-5xl" : "text-2xl lg:text-3xl"
+                        }`}
+                    >
+                        {questionText}
+                    </h1>
 
-                        {/* Code Block */}
-                        {codeSnippet && (
-                            <div
-                                className="rounded-xl p-5 relative overflow-hidden"
-                                style={{ background: 'var(--surface-container-lowest)' }}
-                                dir="ltr"
-                            >
-                                {/* 2px left accent */}
-                                <div className="absolute top-0 left-0 w-0.5 h-full gradient-cta" />
-                                <div className="flex justify-between items-center mb-4 opacity-40 text-[10px] font-mono tracking-widest uppercase">
-                                    <span>python_v3.10</span>
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                    </svg>
+                    {codeSnippet && (
+                        <pre dir="ltr" className="rounded-xl p-5 sm:px-6 overflow-x-auto bg-surface-container-lowest font-mono text-[15px] sm:text-base leading-8 text-on-surface">
+                            {codeSnippet.map((line, idx) => (
+                                <div key={idx} className="flex">
+                                    <span aria-hidden="true" className="w-9 shrink-0 select-none text-on-surface-variant/70">{idx + 1}</span>
+                                    <span>{line || " "}</span>
                                 </div>
-                                <pre className="code-font text-sm md:text-base leading-loose text-on-surface">
-                                    {codeSnippet.map((line, idx) => (
-                                        <div key={idx} className="flex">
-                                            <span className="text-primary/25 w-8 select-none text-right mr-4 shrink-0">{idx + 1}</span>
-                                            <span>{line}</span>
-                                        </div>
-                                    ))}
-                                </pre>
-                            </div>
+                            ))}
+                        </pre>
+                    )}
+
+                    <div aria-live="polite">
+                        {showFeedback && (
+                            <motion.div
+                                className="rounded-xl p-5 sm:p-6 bg-[var(--surface-container)]"
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.25 }}
+                            >
+                                <h2 className={`flex items-center gap-2 text-2xl font-bold mb-2 ${isCorrect ? "text-success" : "text-error"}`}>
+                                    {isCorrect ? <Check aria-hidden="true" className="w-6 h-6" /> : <X aria-hidden="true" className="w-6 h-6" />}
+                                    {isCorrect ? "נכון" : `לא מדויק. התשובה היא ${correctLabel}`}
+                                </h2>
+                                <p className="text-on-surface leading-relaxed max-w-[65ch]">{fixCodeDirection(feedbackText ?? "")}</p>
+
+                                {memory && (
+                                    <div className="mt-6">
+                                        <h3 className="font-bold mb-3 text-on-surface">הזיכרון בסוף הקוד</h3>
+                                        <MemoryDiagram objects={memory} />
+                                    </div>
+                                )}
+
+                                {concepts.length > 0 && (
+                                    <p className="mt-6 text-sm text-on-surface-variant">
+                                        נושאים בשאלה: {concepts.map((c, i) => <span key={c}>{i > 0 && ", "}<bdi dir="auto">{c}</bdi></span>)}
+                                    </p>
+                                )}
+                            </motion.div>
                         )}
                     </div>
-
-                    {/* Feedback Bar — tonal surface, no border */}
-                    {showFeedback && (
-                        <motion.div
-                            className={`rounded-2xl p-5 flex items-start gap-4 ${
-                                isCorrect
-                                    ? "answer-card-correct"
-                                    : "answer-card-incorrect"
-                            }`}
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                        >
-                            <div
-                                className={`rounded-full p-1.5 shrink-0 mt-0.5 ${
-                                    isCorrect
-                                        ? "bg-success text-on-primary"
-                                        : "bg-error/20 text-error"
-                                }`}
-                            >
-                                {isCorrect ? (
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                                    </svg>
-                                ) : (
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
-                                )}
-                            </div>
-                            <div>
-                                <h4 className={`font-bold text-lg mb-1 ${isCorrect ? "text-success" : "text-error"}`}>
-                                    {isCorrect ? "תשובה נכונה!" : "תשובה שגויה"}
-                                </h4>
-                                <p className="text-on-surface leading-relaxed">{feedbackText}</p>
-                            </div>
-                        </motion.div>
-                    )}
                 </div>
 
-                {/* Answer Options Column */}
-                <div className="lg:col-span-5 flex flex-col gap-3">
-                    <h3 className="text-on-surface-variant text-xs font-bold mb-1 pr-2 tracking-widest uppercase">
-                        בחר את התשובה הנכונה:
-                    </h3>
+                <div className="min-w-0 flex flex-col gap-2.5">
+                    <div role="group" aria-label="תשובות" className="flex flex-col gap-2.5">
+                        {options.map((option) => {
+                            const isSelected = selectedAnswer === option.id;
+                            const showAsCorrect = showFeedback && correctAnswer === option.id;
+                            const showAsIncorrect = showFeedback && isSelected && !showAsCorrect;
+                            const lines = renderNewlines(option.text).split("\n");
+                            const isCode = !HEBREW.test(option.text);
+                            const stateClass = showAsCorrect
+                                ? "border-success bg-success/15"
+                                : showAsIncorrect
+                                    ? "border-error bg-error/10"
+                                    : isSelected
+                                        ? "border-primary bg-primary/15"
+                                        : `border-transparent bg-[var(--surface-container)] ${showFeedback ? "" : "hover:bg-surface-container-highest"}`;
 
-                    {options.map((option, index) => {
-                        const isSelected = selectedAnswer === option.id;
-                        const isCorrectOption = correctAnswer === option.id;
-                        const showAsCorrect = showFeedback && isCorrectOption;
-                        const showAsIncorrect = showFeedback && isSelected && !isCorrectOption;
-
-                        // Compute background class based on state
-                        const bgStyle = showAsCorrect
-                            ? { background: 'rgb(var(--success-rgb) / 0.12)' }
-                            : showAsIncorrect
-                                ? { background: 'rgb(var(--error-rgb) / 0.10)' }
-                                : isSelected
-                                    ? { background: 'rgb(var(--primary-rgb) / 0.10)' }
-                                    : { background: 'var(--surface-container-highest)' };
-
-                        return (
-                            <motion.button
-                                key={option.id}
-                                onClick={() => !showFeedback && onSelectAnswer(option.id)}
-                                className={`w-full text-right p-4 rounded-xl transition-all flex items-center justify-between group ghost-border ${
-                                    showAsCorrect
-                                        ? ""
-                                        : !showFeedback
-                                            ? "hover:shadow-[0_4px_16px_rgba(0,0,0,0.25)]"
-                                            : ""
-                                }`}
-                                style={bgStyle}
-                                initial={{ opacity: 0, x: 16 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: index * 0.08 }}
-                                disabled={showFeedback}
-                            >
-                                <div className="flex items-center gap-4">
-                                    <span
-                                        className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-colors shrink-0 ${
-                                            showAsCorrect
-                                                ? "bg-success text-on-primary"
-                                                : showAsIncorrect
-                                                    ? "bg-error/20 text-error"
-                                                    : isSelected
-                                                        ? "bg-primary text-on-primary"
-                                                        : "bg-surface-container-low text-on-surface-variant group-hover:bg-primary/20 group-hover:text-primary"
-                                        }`}
-                                    >
-                                        {option.label}
-                                    </span>
-                                    <div className={`text-base ${isSelected || showAsCorrect ? "font-bold text-on-surface" : "font-medium text-on-surface-variant"} flex flex-col`}>
-                                        {renderNewlines(fixCodeDirection(option.text)).split('\n').map((line, i) => (
-                                            <span key={i}>{line}</span>
+                            return (
+                                <button
+                                    key={option.id}
+                                    type="button"
+                                    onClick={() => onSelectAnswer(option.id)}
+                                    disabled={showFeedback}
+                                    aria-pressed={isSelected}
+                                    className={`w-full min-h-20 px-5 py-4 flex items-center gap-5 rounded-xl border-2 text-start text-on-surface transition-colors ${stateClass}`}
+                                >
+                                    <span className="w-6 shrink-0 text-2xl font-black">{option.label}</span>
+                                    <span dir={isCode ? "ltr" : undefined} className={`min-w-0 break-words ${isCode ? "font-mono text-left" : "text-lg"}`}>
+                                        {lines.map((line, i) => (
+                                            <span key={i} className="block">{isCode ? line : fixCodeDirection(line)}</span>
                                         ))}
-                                    </div>
-                                </div>
-                                {(showAsCorrect || (isSelected && !showFeedback)) && (
-                                    <svg
-                                        className={`w-5 h-5 shrink-0 ${
-                                            showAsCorrect ? "text-success" : showAsIncorrect ? "text-error" : "text-primary"
-                                        }`}
-                                        fill="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                                    </svg>
-                                )}
-                            </motion.button>
-                        );
-                    })}
-                </div>
-            </div>
-
-            {/* Footer Controls */}
-            <footer
-                className="glass mt-auto py-5 px-6"
-                style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.15)' }}
-            >
-                <div className="max-w-7xl mx-auto flex items-center justify-between">
-                    <button
-                        onClick={onPreviousQuestion}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all text-sm font-medium"
-                    >
-                        <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-
-                    <div className="hidden md:flex gap-3">
-                        <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-on-surface-variant/40 cursor-not-allowed text-sm" disabled>
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                            </svg>
-                            <span>רמז</span>
-                        </button>
+                                    </span>
+                                    {(showAsCorrect || showAsIncorrect) && (
+                                        <span className={`ms-auto shrink-0 flex items-center gap-1.5 text-sm font-bold ${showAsCorrect ? "text-success" : "text-error"}`}>
+                                            {showAsCorrect ? <Check aria-hidden="true" className="w-4 h-4" /> : <X aria-hidden="true" className="w-4 h-4" />}
+                                            {showAsCorrect ? "נכון" : "הבחירה שלך"}
+                                        </span>
+                                    )}
+                                </button>
+                            );
+                        })}
                     </div>
 
-                    <button
-                        onClick={onNextQuestion}
-                        className="flex items-center gap-2 px-7 py-2.5 rounded-xl gradient-cta text-on-primary font-bold hover:opacity-90 hover:scale-[1.02] transition-all  text-sm"
-                    >
-                        <span>המשך לשאלה הבאה</span>
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
+                    <div className="flex gap-2.5 mt-3">
+                        {questionNumber > 1 && (
+                            <button
+                                type="button"
+                                onClick={onPreviousQuestion}
+                                className="min-h-14 px-5 flex items-center gap-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors"
+                            >
+                                <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                                הקודמת
+                            </button>
+                        )}
+                        <button
+                            type="button"
+                            onClick={onNextQuestion}
+                            disabled={!selectedAnswer}
+                            className="flex-1 min-h-14 px-6 flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-lg font-bold transition-colors disabled:bg-surface-container-high disabled:text-on-surface-variant"
+                        >
+                            {selectedAnswer ? nextLabel : "בוחרים תשובה כדי להמשיך"}
+                            {showFeedback && <ArrowLeft aria-hidden="true" className="w-5 h-5" />}
+                        </button>
+                    </div>
                 </div>
-            </footer>
-        </div>
+            </div>
+        </main>
     );
 }

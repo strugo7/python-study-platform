@@ -1,0 +1,1522 @@
+{
+ "1-q1": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "names": [
+    "y"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "3"
+    }
+   ]
+  }
+ ],
+ "1-q3": [
+  {
+   "names": [
+    "age"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "25"
+    }
+   ]
+  },
+  {
+   "names": [
+    "has_license"
+   ],
+   "type": "bool",
+   "cells": [
+    {
+     "value": "True"
+    }
+   ]
+  }
+ ],
+ "1-q4": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "2"
+    }
+   ]
+  }
+ ],
+ "1-exam1": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "names": [
+    "y"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "-3"
+    }
+   ]
+  }
+ ],
+ "1-exam2": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "names": [
+    "res"
+   ],
+   "type": "bool",
+   "cells": [
+    {
+     "value": "False"
+    }
+   ]
+  }
+ ],
+ "2-q1": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "NoneType",
+   "cells": [
+    {
+     "value": "None"
+    }
+   ]
+  }
+ ],
+ "2-q2": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "names": [
+    "res"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "6"
+    }
+   ]
+  }
+ ],
+ "2-q3": [
+  {
+   "names": [
+    "val"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "names": [
+    "i"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "2"
+    }
+   ]
+  }
+ ],
+ "2-q4": [
+  {
+   "names": [
+    "count"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "names": [
+    "i"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "4"
+    }
+   ]
+  }
+ ],
+ "2-exam2": [
+  {
+   "names": [
+    "x"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "10"
+    }
+   ]
+  }
+ ],
+ "3-q1": [
+  {
+   "names": [
+    "nums"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "10",
+     "label": "0"
+    },
+    {
+     "value": "20",
+     "label": "1"
+    },
+    {
+     "value": "30",
+     "label": "2"
+    },
+    {
+     "value": "40",
+     "label": "3"
+    },
+    {
+     "value": "50",
+     "label": "4"
+    }
+   ]
+  }
+ ],
+ "3-q2": [
+  {
+   "names": [
+    "lst"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "10",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    }
+   ]
+  },
+  {
+   "names": [
+    "tpl"
+   ],
+   "type": "tuple",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "3-q3": [
+  {
+   "names": [
+    "matrix"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "[1, 2]",
+     "label": "0"
+    },
+    {
+     "value": "[3, 4]",
+     "label": "1"
+    }
+   ]
+  }
+ ],
+ "3-q4": [
+  {
+   "names": [
+    "a"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "names": [
+    "b"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "3"
+    }
+   ]
+  }
+ ],
+ "3-q5": [
+  {
+   "names": [
+    "lst"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    },
+    {
+     "value": "[4, 5]",
+     "label": "3"
+    }
+   ]
+  }
+ ],
+ "3-exam1": [
+  {
+   "names": [
+    "my_list"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "3-exam2": [
+  {
+   "names": [
+    "list1",
+    "list2"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    },
+    {
+     "value": "99",
+     "label": "3"
+    }
+   ]
+  },
+  {
+   "names": [
+    "list3"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "4-q1": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'abcd'"
+    }
+   ]
+  }
+ ],
+ "4-q2": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'a-b-c'"
+    }
+   ]
+  },
+  {
+   "names": [
+    "lst"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "'a'",
+     "label": "0"
+    },
+    {
+     "value": "'b'",
+     "label": "1"
+    },
+    {
+     "value": "'c'",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "4-q3": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'Hello World'"
+    }
+   ]
+  }
+ ],
+ "4-q4": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'123a'"
+    }
+   ]
+  }
+ ],
+ "4-exam1": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'python'"
+    }
+   ]
+  }
+ ],
+ "4-exam2": [
+  {
+   "names": [
+    "name"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'John'"
+    }
+   ]
+  },
+  {
+   "names": [
+    "res"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'John Doe'"
+    }
+   ]
+  }
+ ],
+ "5-q1": [
+  {
+   "names": [
+    "d"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "1",
+     "label": "'a'"
+    },
+    {
+     "value": "2",
+     "label": "'b'"
+    },
+    {
+     "value": "3",
+     "label": "'c'"
+    }
+   ]
+  }
+ ],
+ "5-q2": [
+  {
+   "names": [
+    "s1"
+   ],
+   "type": "set",
+   "cells": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "2"
+    },
+    {
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "names": [
+    "s2"
+   ],
+   "type": "set",
+   "cells": [
+    {
+     "value": "2"
+    },
+    {
+     "value": "3"
+    },
+    {
+     "value": "4"
+    }
+   ]
+  }
+ ],
+ "5-q3": [
+  {
+   "names": [
+    "d"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "[1, 2]",
+     "label": "'a'"
+    },
+    {
+     "value": "[3, 4]",
+     "label": "'b'"
+    }
+   ]
+  },
+  {
+   "names": [
+    "k"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'b'"
+    }
+   ]
+  }
+ ],
+ "5-q4": [
+  {
+   "names": [
+    "d"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "1",
+     "label": "'a'"
+    },
+    {
+     "value": "99",
+     "label": "'b'"
+    },
+    {
+     "value": "3",
+     "label": "'c'"
+    },
+    {
+     "value": "4",
+     "label": "'d'"
+    }
+   ]
+  }
+ ],
+ "5-q5": [
+  {
+   "names": [
+    "A"
+   ],
+   "type": "set",
+   "cells": [
+    {
+     "value": "1"
+    },
+    {
+     "value": "2"
+    },
+    {
+     "value": "3"
+    },
+    {
+     "value": "4"
+    },
+    {
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "names": [
+    "B"
+   ],
+   "type": "set",
+   "cells": [
+    {
+     "value": "3"
+    },
+    {
+     "value": "4"
+    },
+    {
+     "value": "5"
+    },
+    {
+     "value": "6"
+    },
+    {
+     "value": "7"
+    }
+   ]
+  }
+ ],
+ "5-exam1": [
+  {
+   "names": [
+    "result"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "2",
+     "label": "'a'"
+    },
+    {
+     "value": "2",
+     "label": "'b'"
+    }
+   ]
+  }
+ ],
+ "5-exam2": [
+  {
+   "names": [
+    "d"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "[1, 2, 99]",
+     "label": "'x'",
+     "shared": true
+    },
+    {
+     "value": "[3, 4]",
+     "label": "'y'",
+     "shared": true
+    }
+   ]
+  },
+  {
+   "names": [
+    "d2"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "[1, 2, 99]",
+     "label": "'x'",
+     "shared": true
+    },
+    {
+     "value": "[3, 4]",
+     "label": "'y'",
+     "shared": true
+    }
+   ]
+  }
+ ],
+ "6-q3": [
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "10",
+     "label": "0"
+    },
+    {
+     "value": "0",
+     "label": "1"
+    },
+    {
+     "value": "20",
+     "label": "2"
+    },
+    {
+     "value": "0",
+     "label": "3"
+    },
+    {
+     "value": "30",
+     "label": "4"
+    }
+   ]
+  }
+ ],
+ "6-q5": [
+  {
+   "names": [
+    "result"
+   ],
+   "type": "str",
+   "cells": [
+    {
+     "value": "'try'"
+    }
+   ]
+  }
+ ],
+ "7-q1": [
+  {
+   "names": [
+    "c"
+   ],
+   "type": "Counter",
+   "cells": [
+    {
+     "value": "2",
+     "label": "count"
+    }
+   ]
+  }
+ ],
+ "7-q2": [
+  {
+   "names": [
+    "c1"
+   ],
+   "type": "Cat",
+   "cells": [
+    {
+     "value": "'מיאו'",
+     "label": "name"
+    }
+   ]
+  },
+  {
+   "names": [
+    "c2"
+   ],
+   "type": "Cat",
+   "cells": [
+    {
+     "value": "'פורי'",
+     "label": "name"
+    }
+   ]
+  }
+ ],
+ "7-q3": [
+  {
+   "names": [
+    "r"
+   ],
+   "type": "Rectangle",
+   "cells": [
+    {
+     "value": "4",
+     "label": "w"
+    },
+    {
+     "value": "5",
+     "label": "h"
+    }
+   ]
+  }
+ ],
+ "7-q4": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "Secret",
+   "cells": [
+    {
+     "value": "42",
+     "label": "_Secret__val"
+    }
+   ]
+  }
+ ],
+ "7-q5": [
+  {
+   "names": [
+    "c1"
+   ],
+   "type": "Circle",
+   "cells": [
+    {
+     "value": "5",
+     "label": "r"
+    },
+    {
+     "value": "99",
+     "label": "pi"
+    }
+   ]
+  },
+  {
+   "names": [
+    "c2"
+   ],
+   "type": "Circle",
+   "cells": [
+    {
+     "value": "5",
+     "label": "r"
+    }
+   ]
+  }
+ ],
+ "7-exam1": [
+  {
+   "names": [
+    "b1"
+   ],
+   "type": "Box",
+   "cells": [
+    {
+     "value": "[1, 2]",
+     "label": "items",
+     "shared": true
+    }
+   ]
+  },
+  {
+   "names": [
+    "b2"
+   ],
+   "type": "Box",
+   "cells": [
+    {
+     "value": "[1, 2]",
+     "label": "items",
+     "shared": true
+    }
+   ]
+  }
+ ],
+ "7-exam2": [
+  {
+   "names": [
+    "b"
+   ],
+   "type": "B",
+   "cells": [
+    {
+     "value": "10",
+     "label": "_A__x"
+    },
+    {
+     "value": "99",
+     "label": "_B__x"
+    }
+   ]
+  }
+ ],
+ "8-q1": [
+  {
+   "names": [
+    "obj"
+   ],
+   "type": "B",
+   "cells": []
+  }
+ ],
+ "8-q2": [
+  {
+   "names": [
+    "d"
+   ],
+   "type": "Dog",
+   "cells": []
+  },
+  {
+   "names": [
+    "c"
+   ],
+   "type": "Cat",
+   "cells": []
+  }
+ ],
+ "8-q3": [
+  {
+   "names": [
+    "c"
+   ],
+   "type": "Car",
+   "cells": [
+    {
+     "value": "'טויוטה'",
+     "label": "brand"
+    },
+    {
+     "value": "4",
+     "label": "doors"
+    }
+   ]
+  }
+ ],
+ "8-q4": [
+  {
+   "names": [
+    "c"
+   ],
+   "type": "Child",
+   "cells": [
+    {
+     "value": "20",
+     "label": "y"
+    }
+   ]
+  }
+ ],
+ "8-q5": [
+  {
+   "names": [
+    "obj"
+   ],
+   "type": "C",
+   "cells": []
+  }
+ ],
+ "8-exam1": [
+  {
+   "names": [
+    "d"
+   ],
+   "type": "Dog",
+   "cells": [
+    {
+     "value": "'חיה'",
+     "label": "_Animal__name"
+    },
+    {
+     "value": "'כלב'",
+     "label": "_Dog__name"
+    }
+   ]
+  }
+ ],
+ "8-exam2": [
+  {
+   "names": [
+    "shapes"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "Shape",
+     "label": "0"
+    },
+    {
+     "value": "Square",
+     "label": "1"
+    },
+    {
+     "value": "Square",
+     "label": "2"
+    }
+   ]
+  },
+  {
+   "names": [
+    "total"
+   ],
+   "type": "int",
+   "cells": [
+    {
+     "value": "25"
+    }
+   ]
+  }
+ ],
+ "9-q1": [
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "2",
+     "label": "0"
+    },
+    {
+     "value": "6",
+     "label": "1"
+    }
+   ]
+  }
+ ],
+ "9-q2": [
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "0",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "4",
+     "label": "2"
+    },
+    {
+     "value": "6",
+     "label": "3"
+    },
+    {
+     "value": "8",
+     "label": "4"
+    }
+   ]
+  }
+ ],
+ "9-q3": [
+  {
+   "names": [
+    "nums"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    },
+    {
+     "value": "4",
+     "label": "3"
+    },
+    {
+     "value": "5",
+     "label": "4"
+    },
+    {
+     "value": "6",
+     "label": "5"
+    }
+   ]
+  },
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "2",
+     "label": "0"
+    },
+    {
+     "value": "4",
+     "label": "1"
+    },
+    {
+     "value": "6",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "9-q4": [
+  {
+   "names": [
+    "data"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "1",
+     "label": "'a'"
+    },
+    {
+     "value": "2",
+     "label": "'b'"
+    },
+    {
+     "value": "3",
+     "label": "'c'"
+    }
+   ]
+  },
+  {
+   "names": [
+    "result"
+   ],
+   "type": "dict",
+   "cells": [
+    {
+     "value": "20",
+     "label": "'b'"
+    },
+    {
+     "value": "30",
+     "label": "'c'"
+    }
+   ]
+  }
+ ],
+ "9-q5": [
+  {
+   "names": [
+    "matrix"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "[1, 2]",
+     "label": "0"
+    },
+    {
+     "value": "[3, 4]",
+     "label": "1"
+    },
+    {
+     "value": "[5, 6]",
+     "label": "2"
+    }
+   ]
+  },
+  {
+   "names": [
+    "flat"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "3",
+     "label": "1"
+    },
+    {
+     "value": "5",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "9-exam1": [
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "3",
+     "label": "0"
+    },
+    {
+     "value": "1",
+     "label": "1"
+    },
+    {
+     "value": "0",
+     "label": "2"
+    },
+    {
+     "value": "2",
+     "label": "3"
+    },
+    {
+     "value": "4",
+     "label": "4"
+    }
+   ]
+  }
+ ],
+ "9-exam2": [
+  {
+   "names": [
+    "s"
+   ],
+   "type": "set",
+   "cells": [
+    {
+     "value": "0"
+    },
+    {
+     "value": "1"
+    },
+    {
+     "value": "2"
+    }
+   ]
+  }
+ ],
+ "10-q1": [
+  {
+   "names": [
+    "nums"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    },
+    {
+     "value": "4",
+     "label": "3"
+    }
+   ]
+  },
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "4",
+     "label": "1"
+    },
+    {
+     "value": "9",
+     "label": "2"
+    },
+    {
+     "value": "16",
+     "label": "3"
+    }
+   ]
+  }
+ ],
+ "10-q3": [
+  {
+   "names": [
+    "nums"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    },
+    {
+     "value": "4",
+     "label": "3"
+    },
+    {
+     "value": "5",
+     "label": "4"
+    }
+   ]
+  },
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "3",
+     "label": "0"
+    },
+    {
+     "value": "6",
+     "label": "1"
+    },
+    {
+     "value": "9",
+     "label": "2"
+    },
+    {
+     "value": "12",
+     "label": "3"
+    },
+    {
+     "value": "15",
+     "label": "4"
+    }
+   ]
+  }
+ ],
+ "10-q4": [
+  {
+   "names": [
+    "data"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "(3, 'ג')",
+     "label": "0",
+     "shared": true
+    },
+    {
+     "value": "(1, 'א')",
+     "label": "1",
+     "shared": true
+    },
+    {
+     "value": "(2, 'ב')",
+     "label": "2",
+     "shared": true
+    }
+   ]
+  },
+  {
+   "names": [
+    "sorted_data"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "(1, 'א')",
+     "label": "0",
+     "shared": true
+    },
+    {
+     "value": "(2, 'ב')",
+     "label": "1",
+     "shared": true
+    },
+    {
+     "value": "(3, 'ג')",
+     "label": "2",
+     "shared": true
+    }
+   ]
+  }
+ ],
+ "10-q5": [
+  {
+   "names": [
+    "nums"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "2",
+     "label": "1"
+    },
+    {
+     "value": "3",
+     "label": "2"
+    },
+    {
+     "value": "4",
+     "label": "3"
+    },
+    {
+     "value": "5",
+     "label": "4"
+    },
+    {
+     "value": "6",
+     "label": "5"
+    }
+   ]
+  },
+  {
+   "names": [
+    "result"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "2",
+     "label": "0"
+    },
+    {
+     "value": "4",
+     "label": "1"
+    },
+    {
+     "value": "6",
+     "label": "2"
+    }
+   ]
+  }
+ ],
+ "10-exam2": [
+  {
+   "names": [
+    "result2"
+   ],
+   "type": "list",
+   "cells": [
+    {
+     "value": "1",
+     "label": "0"
+    },
+    {
+     "value": "4",
+     "label": "1"
+    },
+    {
+     "value": "9",
+     "label": "2"
+    }
+   ]
+  },
+  {
+   "names": [
+    "result3"
+   ],
+   "type": "list",
+   "cells": []
+  }
+ ]
+}

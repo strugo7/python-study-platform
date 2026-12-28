@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 export default function Header() {
+    const pathname = usePathname();
+    const isCurrent = (href: string) =>
+        href.startsWith("/learn") ? pathname.startsWith("/learn") : pathname === href;
     const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
@@ -18,7 +22,7 @@ export default function Header() {
                             alt="Python Logo"
                             width={34}
                             height={34}
-                            className="drop-shadow-lg"
+                            className=""
                         />
                         <h2 className="font-display text-on-surface text-lg font-bold leading-tight tracking-tight">
                             הכנה למבחן בפייתון
@@ -37,7 +41,8 @@ export default function Header() {
                             <Link
                                 key={href}
                                 href={href}
-                                className="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm font-medium transition-all duration-200"
+                                aria-current={isCurrent(href) ? "page" : undefined}
+                                className={`px-3 py-2 rounded-lg hover:text-on-surface hover:bg-surface-container-high text-[15px] font-medium transition-colors ${isCurrent(href) ? "text-primary" : "text-on-surface-variant"}`}
                             >
                                 {label}
                             </Link>
@@ -52,15 +57,12 @@ export default function Header() {
 
                     {/* Right side */}
                     <div className="flex items-center gap-2">
-                        {/* Avatar */}
-                        <div className="w-9 h-9 rounded-full gradient-cta flex items-center justify-center text-on-primary font-black text-sm">
-                            ש
-                        </div>
                         {/* Mobile hamburger */}
                         <button
                             className="md:hidden p-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
                             onClick={() => setMobileOpen(!mobileOpen)}
                             aria-label="תפריט"
+                            aria-expanded={mobileOpen}
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 {mobileOpen ? (

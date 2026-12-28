@@ -276,7 +276,7 @@ function FinalExamContent() {
                                             </div>
                                             <div className="rounded-xl p-4" style={{ background: 'var(--surface-container-lowest)', border: '1px solid rgb(var(--primary-rgb) / 0.1)' }}>
                                                 <p className="text-sm text-primary font-bold mb-1 flex items-center gap-1.5"><Lightbulb aria-hidden="true" className="w-4 h-4" /> הסבר:</p>
-                                                <p className="text-on-surface-variant text-sm whitespace-pre-wrap">{q.explanation}</p>
+                                                <p className="text-on-surface-variant text-sm whitespace-pre-wrap">{fixCodeDirection(q.explanation ?? '')}</p>
                                             </div>
                                         </div>
                                     </div>

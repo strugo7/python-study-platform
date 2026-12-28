@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import QuizQuestion from "@/components/exam/QuizQuestion";
 import { getRandomExamQuestions, getQuestionsByModule, getModuleById, getAllModules } from "@/data/curriculumLoader";
+import memoryStates from "@/data/memoryStates.json";
+import type { MemoryObject } from "@/components/memory/MemoryDiagram";
 import Link from "next/link";
 import type { PracticeQuestion } from "@/data/curriculum.types";
 import ResultIcon from "@/components/ResultIcon";
@@ -28,15 +30,16 @@ function convertToQuizFormat(q: PracticeQuestion & { moduleId?: number; moduleTi
 }
 
 function ExamContent() {
-    const searchParams = useSearchParams();
-    const moduleId = searchParams.get('module');
+    const moduleId = useSearchParams().get('module');
+    // The key starts a fresh session when the learner switches module.
+    return <ExamSession key={moduleId ?? 'all'} moduleId={moduleId} />;
+}
 
+function ExamSession({ moduleId }: { moduleId: string | null }) {
     const [questions, setQuestions] = useState<ReturnType<typeof convertToQuizFormat>[]>([]);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-    const [selectedAnswer, setSelectedAnswer] = useState<string | undefined>();
-    const [showFeedback, setShowFeedback] = useState(false);
     const [answers, setAnswers] = useState<Record<string, string>>({});
-    const [score, setScore] = useState(0);
+    const [checked, setChecked] = useState<Record<string, boolean>>({});
     const [examComplete, setExamComplete] = useState(false);
 
     const allModules = getAllModules();
@@ -58,9 +61,11 @@ function ExamContent() {
     }, [moduleId]);
 
     const currentQuestion = questions[currentQuestionIndex];
+    const selectedAnswer = currentQuestion && answers[currentQuestion.id];
+    const showFeedback = Boolean(currentQuestion && checked[currentQuestion.id]);
+    const score = questions.filter(q => checked[q.id] && answers[q.id] === q.correctAnswer).length;
 
     const handleSelectAnswer = (answerId: string) => {
-        setSelectedAnswer(answerId);
         setAnswers({ ...answers, [currentQuestion.id]: answerId });
     };
 
@@ -68,35 +73,22 @@ function ExamContent() {
         if (!selectedAnswer) return;
 
         if (!showFeedback) {
-            setShowFeedback(true);
-            if (selectedAnswer === currentQuestion.correctAnswer) {
-                setScore(prev => prev + 1);
-            }
+            setChecked({ ...checked, [currentQuestion.id]: true });
+        } else if (currentQuestionIndex < questions.length - 1) {
+            setCurrentQuestionIndex(currentQuestionIndex + 1);
         } else {
-            if (currentQuestionIndex < questions.length - 1) {
-                setCurrentQuestionIndex(currentQuestionIndex + 1);
-                setSelectedAnswer(answers[questions[currentQuestionIndex + 1]?.id]);
-                setShowFeedback(false);
-            } else {
-                setExamComplete(true);
-            }
+            setExamComplete(true);
         }
     };
 
     const handlePreviousQuestion = () => {
-        if (currentQuestionIndex > 0) {
-            setCurrentQuestionIndex(currentQuestionIndex - 1);
-            setSelectedAnswer(answers[questions[currentQuestionIndex - 1]?.id]);
-            setShowFeedback(false);
-        }
+        setCurrentQuestionIndex(Math.max(0, currentQuestionIndex - 1));
     };
 
     const handleRestart = () => {
         setCurrentQuestionIndex(0);
-        setSelectedAnswer(undefined);
-        setShowFeedback(false);
         setAnswers({});
-        setScore(0);
+        setChecked({});
         setExamComplete(false);
         if (moduleId) {
             const moduleQuestions = getQuestionsByModule(parseInt(moduleId));
@@ -213,6 +205,10 @@ function ExamContent() {
             </div>
 
             <QuizQuestion
+                key={currentQuestion.id}
+                title={currentQuestion.moduleTitle ?? "תרגול אקראי"}
+                memory={(memoryStates as Record<string, MemoryObject[]>)[currentQuestion.id]}
+                concepts={currentQuestion.cumulativeConcepts}
                 questionNumber={currentQuestionIndex + 1}
                 totalQuestions={questions.length}
                 questionText={currentQuestion.questionText}
@@ -227,19 +223,6 @@ function ExamContent() {
                 onPreviousQuestion={handlePreviousQuestion}
             />
 
-            {/* Cumulative Concepts Badge */}
-            {showFeedback && currentQuestion.cumulativeConcepts.length > 0 && (
-                <div className="fixed bottom-4 left-4 right-4 rounded-xl p-4 max-w-md mx-auto shadow-lg" style={{ background: 'var(--surface-container-high)' }}>
-                    <p className="text-xs text-on-surface-variant mb-2">קונספטים מצטברים:</p>
-                    <div className="flex flex-wrap gap-2">
-                        {currentQuestion.cumulativeConcepts.map((concept, idx) => (
-                            <span key={idx} className="text-xs text-primary px-2 py-1 rounded-full" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>
-                                {concept}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            )}
         </div>
     );
 }

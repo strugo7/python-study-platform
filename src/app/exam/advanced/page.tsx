@@ -320,7 +320,7 @@ function AdvancedExamContent() {
                                             <p className={`font-bold mb-2 ${isCorrect ? 'text-success' : 'text-error'}`}>
                                                 {isCorrect ? 'נכון!' : 'לא נכון'}
                                             </p>
-                                            <p className="text-on-surface-variant">{currentQuestion.explanation}</p>
+                                            <p className="text-on-surface-variant">{fixCodeDirection(currentQuestion.explanation ?? '')}</p>
                                         </div>
                                     </div>
                                 </motion.div>

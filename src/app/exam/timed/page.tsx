@@ -196,7 +196,7 @@ export default function TimedExamPage() {
                                                 ))}
                                             </div>
                                             <div className="rounded-xl p-4" style={{ background: 'rgb(var(--primary-rgb) / 0.06)', border: '1px solid rgb(var(--primary-rgb) / 0.1)' }}>
-                                                <p className="text-sm"><span className="text-primary font-bold">הסבר: </span><span className="text-on-surface-variant">{q.explanation}</span></p>
+                                                <p className="text-sm"><span className="text-primary font-bold">הסבר: </span><span className="text-on-surface-variant">{fixCodeDirection(q.explanation ?? '')}</span></p>
                                             </div>
                                         </div>
                                     </div>
