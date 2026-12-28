@@ -124,7 +124,7 @@ const operationsTable = [
     { type: "int", operation: "**", example: "2 ** 3", result: "8", explanation: "מעלה מספר בחזקה", mutable: false },
     // float operations
     { type: "float", operation: "round()", example: "round(3.6)", result: "4", explanation: "מעגל את המספר לערך הקרוב ביותר", mutable: false },
-    { type: "float", operation: "+", example: "1.5 + 2.5", result: "4", explanation: "חיבור מספרים עשרוניים", mutable: false },
+    { type: "float", operation: "+", example: "1.5 + 2.5", result: "4.0", explanation: "חיבור מספרים עשרוניים", mutable: false },
     // bool operations
     { type: "bool", operation: "and", example: "True and False", result: "False", explanation: "אמת רק אם שני הערכים אמת", mutable: false },
     { type: "bool", operation: "or", example: "True or False", result: "True", explanation: "אמת אם לפחות אחד אמת", mutable: false },
@@ -146,7 +146,7 @@ const operationsTable = [
     { type: "List", operation: "sort()", example: "[3,1,2].sort()", result: "[1,2,3]", explanation: "ממיין את הרשימה עצמה", mutable: true },
     { type: "List", operation: '"".join()', example: '"".join(["a","b"])', result: '"ab"', explanation: "מחבר רשימת מחרוזות למחרוזת אחת", mutable: false },
     // dict operations
-    { type: "Dict", operation: "insert()", example: 'd["a"] = 1', result: '{"a": 1}', explanation: "מוסיף מפתח וערך למילון", mutable: true },
+    { type: "Dict", operation: "[] =", example: 'd["a"] = 1', result: '{"a": 1}', explanation: "מוסיף מפתח וערך למילון", mutable: true },
     { type: "Dict", operation: "get()", example: 'd.get("a")', result: "1 / None", explanation: "מחזיר ערך (בלי שגיאה אם לא קיים)", mutable: false },
     { type: "Dict", operation: "keys()", example: "d.keys()", result: "dict_keys", explanation: "מחזיר אוסף של כל המפתחות", mutable: false },
     // set operations
