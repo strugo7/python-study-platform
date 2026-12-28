@@ -44,7 +44,7 @@ export default function Header() {
                         ))}
                         <Link
                             href="/exam/final"
-                            className="mr-2 px-4 py-1.5 gradient-cta rounded-lg text-background-dark text-sm font-bold transition-all hover:opacity-90 hover:shadow-[0_4px_16px_rgba(0,247,123,0.25)]"
+                            className="mr-2 px-4 py-1.5 gradient-cta rounded-lg text-on-primary text-sm font-bold transition-all hover:opacity-90 "
                         >
                             מאגר מבחנים
                         </Link>
@@ -53,7 +53,7 @@ export default function Header() {
                     {/* Right side */}
                     <div className="flex items-center gap-2">
                         {/* Avatar */}
-                        <div className="w-9 h-9 rounded-full gradient-cta flex items-center justify-center text-background-dark font-black text-sm">
+                        <div className="w-9 h-9 rounded-full gradient-cta flex items-center justify-center text-on-primary font-black text-sm">
                             ש
                         </div>
                         {/* Mobile hamburger */}

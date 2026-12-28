@@ -26,9 +26,9 @@ export default function MemoryBox({
     pointerTo,
 }: MemoryBoxProps) {
     const borderClass = isNew
-        ? "border-primary bg-primary/25 shadow-[0_0_15px_rgba(43,238,108,0.4)]"
+        ? "border-primary bg-primary/25 "
         : isChanged
-            ? "border-yellow-400 bg-yellow-400/15 shadow-[0_0_12px_rgba(250,204,21,0.3)]"
+            ? "border-warning bg-warning/15 "
             : isActive
                 ? "border-primary bg-primary/20"
                 : "border-primary/20 bg-primary/5";
@@ -42,11 +42,11 @@ export default function MemoryBox({
             animate={isNew
                 ? { scale: [0, 1.15, 1], opacity: 1 }
                 : isChanged
-                    ? { scale: 1, opacity: 1, borderColor: ['#FBBF24', '#FBBF24', '#2BEE6C'] }
+                    ? { scale: 1, opacity: 1, borderColor: ['var(--warning)', 'var(--warning)', 'var(--primary)'] }
                     : { scale: 1, opacity: 1 }
             }
             transition={isNew
-                ? { duration: 0.5, times: [0, 0.6, 1], type: "spring", stiffness: 200 }
+                ? { duration: 0.5, times: [0, 0.6, 1] }
                 : isChanged
                     ? { duration: 0.8, times: [0, 0.4, 1] }
                     : { duration: 0.3 }

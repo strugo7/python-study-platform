@@ -1,41 +1,52 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
-   THE DIGITAL ATHENEUM — Design System Tokens
+   Design tokens. Every colour in the UI resolves here:
+   change a value once and the whole site follows.
+   The *-rgb channels exist for translucent tints:
+   rgb(var(--primary-rgb) / 0.1)
    ───────────────────────────────────────────── */
 :root {
-  /* Core palette */
-  --background-dark:            #0b160f;  /* deep obsidian green (kept as bg-background-dark) */
-  --surface-dark:               #17221b;  /* surface-container — standard containers */
-  --surface-container-low:      #131e17;  /* large secondary areas */
-  --surface-container-high:     #212d25;  /* interactive cards */
-  --surface-container-highest:  #2c372f;  /* active states */
-  --surface-container-lowest:   #06100a;  /* code blocks, recessed areas */
-  --border-dark:                #3b4b3c;  /* ghost border base (15% opacity usage) */
-  --outline-variant:            #3b4b3c;
+  /* Neutral graphite surfaces */
+  --background-dark:            #131415;
+  --surface-container-lowest:   #0c0d0e;  /* code, recessed areas */
+  --surface-container-low:      #18191b;
+  --surface-container:          #1d1f21;  /* cards */
+  --surface-dark:               #1d1f21;
+  --surface-container-high:     #25272a;
+  --surface-container-highest:  #303337;
+  --outline-variant:            #4a4e54;
+  --border-dark:                #3a3d42;
 
-  /* Primary accent — neon green */
-  --primary:                    #00f77b;  /* main CTA / accent (was primary-container in Stitch) */
-  --primary-hover:              #00de6e;
-  --primary-soft:               #d2ffd5;  /* text on primary elements */
-  --primary-gradient-end:       #63ff93;  /* gradient endpoint */
-  --primary-glow:               rgba(0, 247, 123, 0.15);
+  /* Accent: Python yellow. Actions and current position only. */
+  --primary:                    #ffd343;
+  --primary-hover:              #ffe07a;
+  --on-primary:                 #17150a;
 
   /* Text */
-  --on-surface:                 #d9e6da;  /* primary text */
-  --on-surface-variant:         #b9cbb8;  /* secondary / muted text */
-  --text-muted:                 #b9cbb8;  /* alias kept for backward compat */
+  --on-surface:                 #f4f2ee;
+  --on-surface-variant:         #b9bbbe;
+  --text-muted:                 #b9bbbe;
 
-  /* Error */
-  --error:                      #ffb4ab;
+  /* Feedback. Blue/coral rather than green/red: distinguishable with colour blindness. */
+  --success:                    #7fb8ff;
+  --info:                       #7fb8ff;
+  --warning:                    #ffac66;
+  --error:                      #ff9a8b;
+
+  --primary-rgb:                255 211 67;
+  --success-rgb:                127 184 255;
+  --info-rgb:                   127 184 255;
+  --warning-rgb:                255 172 102;
+  --error-rgb:                  255 154 139;
+  --outline-rgb:                120 126 134;
 }
 
 @theme inline {
   /* ── Colors ─────────────────────────────────── */
   --color-primary:                    var(--primary);
   --color-primary-hover:              var(--primary-hover);
-  --color-primary-soft:               var(--primary-soft);
-  --color-primary-gradient-end:       var(--primary-gradient-end);
+  --color-on-primary:                 var(--on-primary);
   --color-background-dark:            var(--background-dark);
   --color-surface-dark:               var(--surface-dark);
   --color-surface-container-low:      var(--surface-container-low);
@@ -48,11 +59,14 @@
   --color-on-surface-variant:         var(--on-surface-variant);
   --color-text-muted:                 var(--text-muted);
   --color-error:                      var(--error);
+  --color-success:                    var(--success);
+  --color-warning:                    var(--warning);
+  --color-info:                       var(--info);
 
   /* ── Fonts ───────────────────────────────────── */
-  --font-sans:    var(--font-hebrew), var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono:    var(--font-fira-code), 'Courier New', Courier, monospace;
+  --font-sans:    var(--font-cyberatlas), system-ui, sans-serif;
+  --font-display: var(--font-cyberatlas), system-ui, sans-serif;
+  --font-mono:    var(--font-fira-code), var(--font-cyberatlas), 'Courier New', monospace;
 }
 
 /* ─────────────────────────────────────────────
@@ -62,19 +76,20 @@ body {
   background: var(--background-dark);
   color: var(--on-surface);
   font-family: var(--font-sans);
+  font-weight: 500; /* CyberAtlas Regular runs thin at small sizes on dark */
 }
 
 /* ─────────────────────────────────────────────
    Glassmorphism
    ───────────────────────────────────────────── */
 .glass {
-  background: rgba(19, 30, 23, 0.80);   /* surface-container-low @ 80% */
+  background: rgb(24 25 27 / 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
 .glass-strong {
-  background: rgba(23, 34, 27, 0.90);
+  background: rgb(29 31 33 / 0.94);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -83,32 +98,18 @@ body {
    Ghost Border (outline-variant @ 15%)
    ───────────────────────────────────────────── */
 .ghost-border {
-  border: 1px solid rgba(59, 75, 60, 0.15);
+  border: 1px solid rgb(var(--outline-rgb) / 0.25);
 }
 
 /* ─────────────────────────────────────────────
-   Signature CTA Gradient
+   Primary action fill (flat accent)
    ───────────────────────────────────────────── */
 .gradient-cta {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-gradient-end) 100%);
+  background: var(--primary);
 }
 
 .gradient-cta-text {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-gradient-end) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─────────────────────────────────────────────
-   Glow Effects (subtle, tonal)
-   ───────────────────────────────────────────── */
-.neon-glow {
-  box-shadow: 0 0 20px var(--primary-glow), 0 4px 16px rgba(0, 0, 0, 0.4);
-}
-
-.neon-glow-strong {
-  box-shadow: 0 0 35px var(--primary-glow), 0 0 70px rgba(0, 247, 123, 0.08);
+  color: var(--primary);
 }
 
 /* ─────────────────────────────────────────────
@@ -188,13 +189,6 @@ td code {
 }
 
 /* ─────────────────────────────────────────────
-   Progress Bar
-   ───────────────────────────────────────────── */
-.progress-glow {
-  box-shadow: 0 0 12px rgba(0, 247, 123, 0.35);
-}
-
-/* ─────────────────────────────────────────────
    Card Hover — tonal shift, no border
    ───────────────────────────────────────────── */
 .card-hover {
@@ -211,19 +205,11 @@ td code {
    Answer Card States — tonal surfaces, no borders
    ───────────────────────────────────────────── */
 .answer-card-correct {
-  background: rgba(0, 247, 123, 0.12);
-  box-shadow: 0 0 20px rgba(0, 247, 123, 0.08);
+  background: rgb(var(--success-rgb) / 0.12);
 }
 
 .answer-card-incorrect {
-  background: rgba(255, 180, 171, 0.10);
-}
-
-/* ─────────────────────────────────────────────
-   Material Symbols
-   ───────────────────────────────────────────── */
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  background: rgb(var(--error-rgb) / 0.10);
 }
 
 /* ─────────────────────────────────────────────
@@ -249,19 +235,6 @@ td code {
 /* ─────────────────────────────────────────────
    Animation Keyframes
    ───────────────────────────────────────────── */
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 15px var(--primary-glow);
-  }
-  50% {
-    box-shadow: 0 0 30px var(--primary-glow), 0 0 60px rgba(0, 247, 123, 0.08);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
 @keyframes float-in {
   from {
     opacity: 0;
@@ -298,5 +271,101 @@ td code {
    ───────────────────────────────────────────── */
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+}
+
+/* ─────────────────────────────────────────────
+   Lesson content (HTML from curriculum.json)
+   ───────────────────────────────────────────── */
+.theory-html {
+  color: var(--on-surface-variant);
+  line-height: 1.7;
+}
+
+.theory-html h3,
+.theory-html h4 {
+  color: var(--on-surface);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.theory-html h3 { font-size: 1.375rem; margin: 2rem 0 0.75rem; }
+.theory-html h4 { font-size: 1.125rem; margin: 1.5rem 0 0.5rem; }
+.theory-html > .theory-section > :first-child { margin-top: 0; }
+.theory-html p { margin: 0 0 1rem; max-width: 70ch; }
+.theory-html strong { color: var(--on-surface); font-weight: 700; }
+.theory-html ul,
+.theory-html ol { margin: 0 0 1.25rem; padding-inline-start: 1.375rem; }
+.theory-html ul { list-style: disc; }
+.theory-html ol { list-style: decimal; }
+.theory-html li { margin-bottom: 0.375rem; }
+.theory-html li::marker { color: var(--primary); }
+
+.theory-html :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: var(--surface-container-lowest);
+  color: var(--primary);
+  font-size: 0.875em;
+}
+
+.theory-html pre {
+  margin: 1rem 0 1.5rem;
+  padding: 1.125rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.theory-html table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.theory-html th,
+.theory-html td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--border-dark);
+  text-align: start;
+}
+
+.theory-html th { color: var(--on-surface); font-weight: 700; }
+
+.theory-html :is(.info-box, .warning, .warning-box, .danger, .analogy, .cumulative-note) {
+  --note: var(--info-rgb);
+  margin: 1rem 0 1.5rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid rgb(var(--note) / 0.3);
+  border-radius: 12px;
+  background: rgb(var(--note) / 0.08);
+  color: var(--on-surface);
+}
+
+.theory-html :is(.warning, .warning-box) { --note: var(--warning-rgb); }
+.theory-html .danger { --note: var(--error-rgb); }
+.theory-html :is(.analogy, .cumulative-note) { --note: var(--outline-rgb); }
+
+/* ─────────────────────────────────────────────
+   Focus and reduced motion
+   ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

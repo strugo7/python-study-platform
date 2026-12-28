@@ -53,7 +53,7 @@ function highlightSyntax(code: string): string {
                 if (escaped.slice(i, i + quoteLen) === quote) { i += quoteLen; break; }
                 i++;
             }
-            result += `<span class="text-yellow-300">${escaped.slice(start, i)}</span>`;
+            result += `<span class="text-warning">${escaped.slice(start, i)}</span>`;
             continue;
         }
 
@@ -67,14 +67,14 @@ function highlightSyntax(code: string): string {
                 if (escaped.slice(i, i + quoteLen) === quote) { i += quoteLen; break; }
                 i++;
             }
-            result += `<span class="text-yellow-300">${escaped.slice(start, i)}</span>`;
+            result += `<span class="text-warning">${escaped.slice(start, i)}</span>`;
             continue;
         }
 
         if (/\d/.test(escaped[i])) {
             const start = i;
             while (i < escaped.length && /[\d.]/.test(escaped[i])) i++;
-            result += `<span class="text-orange-400">${escaped.slice(start, i)}</span>`;
+            result += `<span class="text-warning">${escaped.slice(start, i)}</span>`;
             continue;
         }
 
@@ -120,7 +120,7 @@ export default function CodeBlock({
             {/* Header */}
             <div
                 className="flex justify-between items-center px-5 py-2.5"
-                style={{ borderBottom: '1px solid rgba(59,75,60,0.2)' }}
+                style={{ borderBottom: '1px solid rgb(var(--outline-rgb) / 0.2)' }}
             >
                 <span className="text-primary/50 text-xs font-mono tracking-widest uppercase">
                     {filename}
@@ -144,7 +144,7 @@ export default function CodeBlock({
                                 key={index}
                                 className={`flex items-start gap-4 py-1 px-2 -mx-2 rounded cursor-pointer transition-colors ${
                                     isCurrentStep
-                                        ? "bg-primary/20 border-r-2 border-primary shadow-[0_0_10px_rgba(0,247,123,0.12)]"
+                                        ? "bg-primary/20 border-r-2 border-primary "
                                         : line.highlighted
                                             ? "bg-primary/10 border-r-2 border-primary"
                                             : isPastStep
@@ -176,7 +176,7 @@ export default function CodeBlock({
                                         initial={{ opacity: 0, scale: 0.8 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                     >
-                                        ◀ כאן
+                                        ← כאן
                                     </motion.span>
                                 )}
                             </motion.div>

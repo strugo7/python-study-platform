@@ -34,7 +34,7 @@ export default function MemoryGrid({ slots, highlightedLine, heapObjects }: Memo
             totalActive <= 6 ? 'grid-cols-3' : 'grid-cols-4';
 
     return (
-        <section className="flex flex-col w-full h-full bg-[#0a150e] relative overflow-hidden">
+        <section className="flex flex-col w-full h-full bg-surface-container-lowest relative overflow-hidden">
             {/* Grid Background Pattern */}
             <div className="absolute inset-0 memory-grid opacity-20" />
 

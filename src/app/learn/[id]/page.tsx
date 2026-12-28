@@ -9,6 +9,7 @@ import PyTutorStepper from "@/components/visualizers/PyTutorStepper";
 import type { StepState } from "@/components/visualizers/PyTutorStepper";
 import type { ComplexValue } from "@/data/curriculum.types";
 import { getModuleByStringId, getNextModule, getPreviousModule, getAllModules } from "@/data/curriculumLoader";
+import { ArrowLeft, Check, Clapperboard, Cpu, StepForward, Target } from "lucide-react";
 
 interface LearnPageProps {
     params: Promise<{ id: string }>;
@@ -136,11 +137,11 @@ export default function LearnPage({ params }: LearnPageProps) {
                         {/* Learning Objectives — tonal surface, no border */}
                         {module.learningObjectives && (
                             <div className="rounded-2xl p-5 md:p-7" style={{ background: 'var(--surface-container)' }}>
-                                <h3 className="text-base md:text-lg font-bold mb-4 text-primary font-display">🎯 מטרות הלמידה</h3>
+                                <h3 className="flex items-center gap-2 text-base md:text-lg font-bold mb-4 text-primary font-display"><Target aria-hidden="true" className="w-5 h-5" /> מטרות הלמידה</h3>
                                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                     {module.learningObjectives.map((obj, idx) => (
                                         <li key={idx} className="flex items-start gap-3 text-on-surface-variant text-sm md:text-base">
-                                            <span className="text-primary mt-0.5 shrink-0">✓</span>
+                                            <Check aria-hidden="true" className="w-4 h-4 mt-1 text-primary shrink-0" />
                                             <span>{obj}</span>
                                         </li>
                                     ))}
@@ -149,13 +150,13 @@ export default function LearnPage({ params }: LearnPageProps) {
                         )}
 
                         {/* Section Navigation Tabs — ghost buttons, tonal active */}
-                        <div className="flex flex-wrap gap-2 pb-4" style={{ borderBottom: '1px solid rgba(59,75,60,0.2)' }}>
+                        <div className="flex flex-wrap gap-2 pb-4" style={{ borderBottom: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
                             {theorySections.map((section, idx) => (
                                 <button
                                     key={section.id}
                                     onClick={() => { setActiveSection(idx); setShowSummary(false); }}
                                     className={`px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition-all ${!showSummary && activeSection === idx
-                                            ? 'gradient-cta text-background-dark shadow-[0_2px_8px_rgba(0,247,123,0.15)]'
+                                            ? 'gradient-cta text-on-primary '
                                             : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
                                         }`}
                                     style={!(!showSummary && activeSection === idx) ? { background: 'var(--surface-container-highest)' } : {}}
@@ -166,12 +167,12 @@ export default function LearnPage({ params }: LearnPageProps) {
                             <button
                                 onClick={() => setShowSummary(true)}
                                 className={`px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition-all flex items-center gap-1.5 ${showSummary
-                                        ? 'gradient-cta text-background-dark shadow-[0_2px_8px_rgba(0,247,123,0.15)]'
+                                        ? 'gradient-cta text-on-primary '
                                         : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
                                     }`}
                                 style={!showSummary ? { background: 'var(--surface-container-highest)' } : {}}
                             >
-                                <span>🎬</span> סיכום וידאו
+                                <Clapperboard aria-hidden="true" className="w-4 h-4 shrink-0" /> סיכום וידאו
                             </button>
                         </div>
                     </motion.div>
@@ -183,9 +184,9 @@ export default function LearnPage({ params }: LearnPageProps) {
                             animate={{ opacity: 1, y: 0 }}
                             className="mb-10 md:mb-14"
                         >
-                            <div className="rounded-2xl p-5 md:p-7" style={{ background: 'var(--surface-container-high)', border: '1px solid rgba(0,247,123,0.15)' }}>
+                            <div className="rounded-2xl p-5 md:p-7" style={{ background: 'var(--surface-container-high)', border: '1px solid rgb(var(--primary-rgb) / 0.15)' }}>
                                 <h2 className="text-xl md:text-2xl font-bold mb-5 text-on-surface flex items-center gap-3 font-display">
-                                    <span className="text-xs md:text-sm px-2.5 py-1 rounded-lg text-primary" style={{ background: 'rgba(0,247,123,0.1)' }}>🎬</span>
+                                    <span className="text-xs md:text-sm px-2.5 py-1 rounded-lg text-primary" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}><Clapperboard aria-hidden="true" className="w-4 h-4 shrink-0" /></span>
                                     סיכום וידאו — {module.title}
                                 </h2>
                                 <div className="rounded-xl overflow-hidden bg-black aspect-video">
@@ -227,14 +228,14 @@ export default function LearnPage({ params }: LearnPageProps) {
                                     <div className="absolute top-0 right-0 w-1 h-full gradient-cta" />
                                 )}
                                 <h2 className="text-xl md:text-2xl font-bold mb-5 text-on-surface flex items-center gap-3 font-display">
-                                    <span className="text-xs md:text-sm px-2.5 py-1 rounded-lg text-primary" style={{ background: 'rgba(0,247,123,0.1)' }}>
+                                    <span className="text-xs md:text-sm px-2.5 py-1 rounded-lg text-primary" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>
                                         {section.id}
                                     </span>
                                     {section.title}
                                 </h2>
                                 {/* Render HTML content with proper RTL/LTR handling */}
                                 <div
-                                    className="prose prose-invert prose-sm md:prose-lg max-w-none
+                                    className="theory-html prose prose-invert prose-sm md:prose-lg max-w-none
                                         prose-headings:text-on-surface prose-headings:font-bold prose-headings:font-display
                                         prose-p:text-on-surface-variant prose-p:leading-relaxed
                                         prose-code:bg-primary/15 prose-code:text-primary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-mono prose-code:text-sm
@@ -249,8 +250,8 @@ export default function LearnPage({ params }: LearnPageProps) {
                                         // @ts-expect-error CSS custom properties
                                         '--tw-prose-pre-bg': 'var(--surface-container-lowest)',
                                         '--tw-prose-th-bg': 'var(--surface-container)',
-                                        '--tw-prose-td-border-color': 'rgba(59,75,60,0.2)',
-                                        '--tw-prose-th-border-color': 'rgba(59,75,60,0.2)',
+                                        '--tw-prose-td-border-color': 'rgb(var(--outline-rgb) / 0.2)',
+                                        '--tw-prose-th-border-color': 'rgb(var(--outline-rgb) / 0.2)',
                                     }}
                                     dangerouslySetInnerHTML={{ __html: section.content_html }}
                                 />
@@ -274,12 +275,12 @@ export default function LearnPage({ params }: LearnPageProps) {
                                         : 'text-on-surface'
                                     }`}
                                 style={{
-                                    background: showSimulator ? 'rgba(0,247,123,0.08)' : 'var(--surface-container-high)',
-                                    border: showSimulator ? '1px solid rgba(0,247,123,0.2)' : '1px solid transparent',
+                                    background: showSimulator ? 'rgb(var(--primary-rgb) / 0.08)' : 'var(--surface-container-high)',
+                                    border: showSimulator ? '1px solid rgb(var(--primary-rgb) / 0.2)' : '1px solid transparent',
                                 }}
                             >
                                 <div className="flex items-center gap-4">
-                                    <span className="text-2xl">🔬</span>
+                                    <StepForward aria-hidden="true" className="w-6 h-6 text-primary shrink-0" />
                                     <div className="text-right">
                                         <h3 className="font-display font-bold text-lg">{interactiveCode.title}</h3>
                                         <p className="text-sm text-on-surface-variant">{interactiveCode.description}</p>
@@ -322,7 +323,7 @@ export default function LearnPage({ params }: LearnPageProps) {
                                                 style={{ background: 'var(--surface-container)' }}
                                             >
                                                 <h4 className="text-sm font-bold mb-4 flex items-center gap-2 text-on-surface font-display">
-                                                    <span>🧠</span> זיכרון (RAM)
+                                                    <Cpu aria-hidden="true" className="w-4 h-4 text-primary" /> זיכרון (RAM)
                                                 </h4>
                                                 <MemoryGrid slots={memorySlots} highlightedLine={highlightedLine} heapObjects={heapObjects} />
                                             </div>
@@ -332,7 +333,7 @@ export default function LearnPage({ params }: LearnPageProps) {
                                         <div className="mt-5 flex flex-wrap gap-2">
                                             <span className="text-xs text-on-surface-variant">קונספטים:</span>
                                             {interactiveCode.concepts_used.map((concept, idx) => (
-                                                <span key={idx} className="text-xs text-primary px-2.5 py-1 rounded-full" dir="ltr" style={{ background: 'rgba(0,247,123,0.1)' }}>
+                                                <span key={idx} className="text-xs text-primary px-2.5 py-1 rounded-full" dir="ltr" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>
                                                     {concept}
                                                 </span>
                                             ))}
@@ -348,8 +349,8 @@ export default function LearnPage({ params }: LearnPageProps) {
                         <motion.div
                             className="mt-10 md:mt-14 rounded-2xl p-5 md:p-7"
                             style={{
-                                background: 'linear-gradient(135deg, rgba(0,247,123,0.08) 0%, transparent 70%)',
-                                border: '1px solid rgba(0,247,123,0.15)',
+                                background: 'linear-gradient(135deg, rgb(var(--primary-rgb) / 0.08) 0%, transparent 70%)',
+                                border: '1px solid rgb(var(--primary-rgb) / 0.15)',
                             }}
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -362,16 +363,17 @@ export default function LearnPage({ params }: LearnPageProps) {
                                 </div>
                                 <Link
                                     href={`/exam?module=${module.id}`}
-                                    className="gradient-cta text-background-dark px-5 md:px-7 py-2.5 md:py-3 rounded-xl font-bold hover:opacity-90 transition-all text-center text-sm md:text-base shadow-[0_4px_16px_rgba(0,247,123,0.2)]"
+                                    className="gradient-cta text-on-primary px-5 md:px-7 py-2.5 md:py-3 rounded-xl font-bold hover:opacity-90 transition-all inline-flex items-center justify-center gap-2 text-sm md:text-base "
                                 >
-                                    התחל תרגול →
+                                    התחל תרגול
+                                    <ArrowLeft aria-hidden="true" className="w-4 h-4 shrink-0" />
                                 </Link>
                             </div>
                         </motion.div>
                     )}
 
                     {/* Navigation — editorial spacing */}
-                    <div className="mt-10 md:mt-14 flex flex-col sm:flex-row justify-between gap-5 pt-8 md:pt-10" style={{ borderTop: '1px solid rgba(59,75,60,0.2)' }}>
+                    <div className="mt-10 md:mt-14 flex flex-col sm:flex-row justify-between gap-5 pt-8 md:pt-10" style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
                         {prevModule ? (
                             <Link
                                 href={`/learn/${prevModule.id}`}
@@ -407,7 +409,7 @@ export default function LearnPage({ params }: LearnPageProps) {
                             >
                                 <div className="text-right sm:text-left">
                                     <span className="text-xs block text-on-surface-variant/60">סיימת!</span>
-                                    <span className="font-bold">עבור למבחן מסכם 🎯</span>
+                                    <span className="font-bold">עבור למבחן מסכם</span>
                                 </div>
                             </Link>
                         )}
@@ -422,7 +424,7 @@ export default function LearnPage({ params }: LearnPageProps) {
                                     key={m.id}
                                     href={`/learn/${m.id}`}
                                     className={`px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all ${m.id === module.id
-                                            ? 'gradient-cta text-background-dark shadow-[0_2px_8px_rgba(0,247,123,0.15)]'
+                                            ? 'gradient-cta text-on-primary '
                                             : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
                                         }`}
                                     style={m.id !== module.id ? { background: 'var(--surface-container-highest)' } : {}}

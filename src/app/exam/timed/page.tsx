@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Link from "next/link";
 import { timedExam, shuffleExamAnswers, EXAM_DURATION_MS } from "@/data/timedExam";
 import { fixCodeDirection, renderNewlines } from "@/utils/bidi";
+import { Timer, TriangleAlert, Check, X, Minus } from "lucide-react";
 
 export default function TimedExamPage() {
     const [examStarted, setExamStarted] = useState(false);
@@ -63,7 +64,7 @@ export default function TimedExamPage() {
                 <Header />
                 <main className="flex-1 flex items-center justify-center p-6">
                     <div className="max-w-lg w-full rounded-2xl p-10 text-center" style={{ background: 'var(--surface-container-high)' }}>
-                        <div className="text-6xl mb-6">⏱️</div>
+                        <Timer aria-hidden="true" strokeWidth={1.5} className="w-14 h-14 mx-auto mb-6 text-primary" />
                         <h1 className="font-display text-3xl font-black mb-3 text-on-surface">מבחן סיום מקיף</h1>
                         <p className="text-on-surface-variant mb-8">20 שאלות מאתגרות מכל החומר</p>
 
@@ -78,15 +79,16 @@ export default function TimedExamPage() {
                             </ul>
                         </div>
 
-                        <div className="rounded-xl p-4 mb-8" style={{ background: 'rgba(249,115,22,0.08)', border: '1px solid rgba(249,115,22,0.2)' }}>
-                            <p className="text-orange-400 text-sm">
-                                ⚠️ לאחר התחלת המבחן, הטיימר לא יעצור!
+                        <div className="rounded-xl p-4 mb-8" style={{ background: 'rgb(var(--warning-rgb) / 0.08)', border: '1px solid rgb(var(--warning-rgb) / 0.2)' }}>
+                            <p className="text-warning text-sm flex items-center justify-center gap-2">
+                                <TriangleAlert aria-hidden="true" className="w-4 h-4 shrink-0" />
+                                לאחר התחלת המבחן, הטיימר לא יעצור!
                             </p>
                         </div>
 
                         <button
                             onClick={handleStartExam}
-                            className="w-full gradient-cta text-background-dark font-black py-4 rounded-xl text-lg hover:opacity-90 transition-all shadow-[0_8px_24px_rgba(0,247,123,0.25)]"
+                            className="w-full gradient-cta text-on-primary font-black py-4 rounded-xl text-lg hover:opacity-90 transition-all "
                         >
                             התחל מבחן
                         </button>
@@ -118,17 +120,17 @@ export default function TimedExamPage() {
                             <div
                                 className="font-display text-7xl font-black mb-3"
                                 style={percentage >= 60
-                                    ? { background: 'linear-gradient(135deg, #00f77b, #63ff93)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
+                                    ? { background: 'var(--primary)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
                                     : { color: 'var(--error)' }}
                             >
                                 {percentage}%
                             </div>
                             <p className="text-2xl mb-2 text-on-surface">{correctCount} מתוך {totalQuestions} תשובות נכונות</p>
                             <p className="text-on-surface-variant">
-                                {percentage >= 90 ? '🏆 מצוין! מוכן למבחן!' :
-                                    percentage >= 70 ? '👍 כל הכבוד! עוד קצת תרגול' :
-                                        percentage >= 60 ? '✓ עברת! המשך לתרגל' :
-                                            '📚 לא עברת, חזור על החומר'}
+                                {percentage >= 90 ? 'מצוין! מוכן למבחן!' :
+                                    percentage >= 70 ? 'כל הכבוד! עוד קצת תרגול' :
+                                        percentage >= 60 ? 'עברת! המשך לתרגל' :
+                                            'לא עברת, חזור על החומר'}
                             </p>
                         </div>
 
@@ -142,12 +144,13 @@ export default function TimedExamPage() {
                                 return (
                                     <div key={q.id} className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-container)' }}>
                                         <div className="px-5 py-3 flex items-center justify-between" style={{
-                                            background: isCorrect ? 'rgba(0,247,123,0.08)' : 'rgba(255,180,171,0.08)',
-                                            borderBottom: '1px solid rgba(59,75,60,0.2)'
+                                            background: isCorrect ? 'rgb(var(--success-rgb) / 0.08)' : 'rgb(var(--error-rgb) / 0.08)',
+                                            borderBottom: '1px solid rgb(var(--outline-rgb) / 0.2)'
                                         }}>
                                             <span className="font-bold text-sm text-on-surface">שאלה {idx + 1}</span>
-                                            <span className={isCorrect ? 'text-primary text-sm' : 'text-error text-sm'}>
-                                                {isUnanswered ? '⚪ לא נענתה' : isCorrect ? '✓ נכון' : '✗ שגוי'}
+                                            <span className={`flex items-center gap-1.5 text-sm ${isCorrect ? 'text-success' : 'text-error'}`}>
+                                                {isUnanswered ? <Minus aria-hidden="true" className="w-4 h-4" /> : isCorrect ? <Check aria-hidden="true" className="w-4 h-4" /> : <X aria-hidden="true" className="w-4 h-4" />}
+                                                {isUnanswered ? 'לא נענתה' : isCorrect ? 'נכון' : 'שגוי'}
                                             </span>
                                         </div>
                                         <div className="p-5">
@@ -170,21 +173,21 @@ export default function TimedExamPage() {
                                                         className="p-3 rounded-xl text-sm flex items-start gap-2"
                                                         style={{
                                                             background: q.correct === i
-                                                                ? 'rgba(0,247,123,0.1)'
+                                                                ? 'rgb(var(--success-rgb) / 0.1)'
                                                                 : userAnswer === i
-                                                                    ? 'rgba(255,180,171,0.08)'
+                                                                    ? 'rgb(var(--error-rgb) / 0.08)'
                                                                     : 'var(--surface-container-high)',
                                                             border: q.correct === i
-                                                                ? '1px solid rgba(0,247,123,0.2)'
+                                                                ? '1px solid rgb(var(--success-rgb) / 0.2)'
                                                                 : userAnswer === i
-                                                                    ? '1px solid rgba(255,180,171,0.2)'
+                                                                    ? '1px solid rgb(var(--error-rgb) / 0.2)'
                                                                     : '1px solid transparent'
                                                         }}
                                                     >
-                                                        <span className={`font-bold shrink-0 ${q.correct === i ? 'text-primary' : userAnswer === i ? 'text-error' : 'text-on-surface-variant'}`}>
+                                                        <span className={`font-bold shrink-0 ${q.correct === i ? 'text-success' : userAnswer === i ? 'text-error' : 'text-on-surface-variant'}`}>
                                                             {String.fromCharCode(1488 + i)}.
                                                         </span>
-                                                        <span className={`flex flex-col ${q.correct === i ? 'text-primary' : userAnswer === i ? 'text-error' : 'text-on-surface-variant'}`}>
+                                                        <span className={`flex flex-col ${q.correct === i ? 'text-success' : userAnswer === i ? 'text-error' : 'text-on-surface-variant'}`}>
                                                             {renderNewlines(fixCodeDirection(opt)).split('\n').map((line, li) => (
                                                                 <span key={li}>{line}</span>
                                                             ))}
@@ -192,7 +195,7 @@ export default function TimedExamPage() {
                                                     </div>
                                                 ))}
                                             </div>
-                                            <div className="rounded-xl p-4" style={{ background: 'rgba(0,247,123,0.06)', border: '1px solid rgba(0,247,123,0.1)' }}>
+                                            <div className="rounded-xl p-4" style={{ background: 'rgb(var(--primary-rgb) / 0.06)', border: '1px solid rgb(var(--primary-rgb) / 0.1)' }}>
                                                 <p className="text-sm"><span className="text-primary font-bold">הסבר: </span><span className="text-on-surface-variant">{q.explanation}</span></p>
                                             </div>
                                         </div>
@@ -202,7 +205,7 @@ export default function TimedExamPage() {
                         </div>
 
                         <div className="mt-10 text-center">
-                            <Link href="/exam/final" className="gradient-cta text-background-dark font-bold px-8 py-3 rounded-xl inline-block hover:opacity-90 transition-opacity shadow-[0_4px_16px_rgba(0,247,123,0.2)]">
+                            <Link href="/exam/final" className="gradient-cta text-on-primary font-bold px-8 py-3 rounded-xl inline-block hover:opacity-90 transition-opacity ">
                                 חזרה למאגר מבחנים
                             </Link>
                         </div>
@@ -218,11 +221,12 @@ export default function TimedExamPage() {
             <Header />
 
             {/* Timer Bar — glass panel */}
-            <div className="glass py-2.5 md:py-3 px-5 sticky top-[56px] z-40" style={{ borderBottom: '1px solid rgba(59,75,60,0.15)' }}>
+            <div className="glass py-2.5 md:py-3 px-5 sticky top-[56px] z-40" style={{ borderBottom: '1px solid rgb(var(--outline-rgb) / 0.15)' }}>
                 <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 md:gap-5">
-                        <span className={`font-display text-lg md:text-2xl font-bold font-mono tabular-nums ${isWarning ? 'text-red-400 animate-pulse' : 'text-primary'}`}>
-                            ⏱ {formatTime(timeRemaining)}
+                        <span className={`flex items-center gap-2 text-lg md:text-2xl font-bold font-mono tabular-nums ${isWarning ? 'text-error animate-pulse' : 'text-primary'}`}>
+                            <Timer aria-hidden="true" className="w-5 h-5 shrink-0" />
+                            {formatTime(timeRemaining)}
                         </span>
                         <span className="text-on-surface-variant text-xs md:text-sm">
                             {answeredCount}/{totalQuestions} נענו
@@ -230,8 +234,8 @@ export default function TimedExamPage() {
                     </div>
                     <button
                         onClick={handleSubmit}
-                        className="px-4 md:px-6 py-2 text-white font-bold rounded-xl hover:opacity-90 text-xs md:text-sm transition-all"
-                        style={{ background: 'rgba(239,68,68,0.8)', border: '1px solid rgba(239,68,68,0.4)' }}
+                        className="px-4 md:px-6 py-2 text-on-primary font-bold rounded-xl hover:opacity-90 text-xs md:text-sm transition-all"
+                        style={{ background: 'var(--error)', border: '1px solid rgb(var(--error-rgb) / 0.4)' }}
                     >
                         סיים מבחן
                     </button>
@@ -239,7 +243,7 @@ export default function TimedExamPage() {
             </div>
 
             {/* Question Navigation */}
-            <div className="py-2.5 px-5 overflow-x-auto" style={{ background: 'var(--surface-container-low)', borderBottom: '1px solid rgba(59,75,60,0.15)' }}>
+            <div className="py-2.5 px-5 overflow-x-auto" style={{ background: 'var(--surface-container-low)', borderBottom: '1px solid rgb(var(--outline-rgb) / 0.15)' }}>
                 <div className="max-w-4xl mx-auto flex flex-wrap gap-1.5 md:gap-2 justify-center">
                     {shuffledQuestions.map((q, i) => (
                         <button
@@ -247,7 +251,7 @@ export default function TimedExamPage() {
                             onClick={() => setCurrentQuestionIndex(i)}
                             className={`w-8 h-8 md:w-9 md:h-9 rounded-lg font-bold text-xs transition-all ${
                                 i === currentQuestionIndex
-                                    ? 'gradient-cta text-background-dark shadow-[0_2px_8px_rgba(0,247,123,0.2)]'
+                                    ? 'gradient-cta text-on-primary '
                                     : userAnswers[q.id] !== undefined
                                         ? 'bg-primary/20 text-primary'
                                         : 'text-on-surface-variant hover:text-on-surface'
@@ -264,7 +268,7 @@ export default function TimedExamPage() {
             <main className="flex-1 p-4 md:p-7">
                 <div className="max-w-3xl mx-auto">
                     <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-container-high)' }}>
-                        <div className="px-5 py-3" style={{ background: 'rgba(0,247,123,0.04)', borderBottom: '1px solid rgba(59,75,60,0.2)' }}>
+                        <div className="px-5 py-3" style={{ background: 'rgb(var(--primary-rgb) / 0.04)', borderBottom: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
                             <span className="text-primary font-bold text-sm font-display">שאלה {currentQuestionIndex + 1} מתוך {totalQuestions}</span>
                         </div>
                         <div className="p-5 md:p-7">
@@ -288,13 +292,13 @@ export default function TimedExamPage() {
                                         className="p-4 rounded-xl cursor-pointer flex items-center gap-3 transition-all ghost-border hover:shadow-[0_4px_12px_rgba(0,0,0,0.2)]"
                                         style={{
                                             background: userAnswers[currentQuestion.id] === i
-                                                ? 'rgba(0,247,123,0.1)'
+                                                ? 'rgb(var(--primary-rgb) / 0.1)'
                                                 : 'var(--surface-container-highest)'
                                         }}
                                     >
                                         <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${
                                             userAnswers[currentQuestion.id] === i
-                                                ? 'gradient-cta text-background-dark'
+                                                ? 'gradient-cta text-on-primary'
                                                 : 'text-on-surface-variant'
                                         }`} style={userAnswers[currentQuestion.id] !== i ? { background: 'var(--surface-container-low)' } : {}}>
                                             {String.fromCharCode(1488 + i)}
@@ -308,7 +312,7 @@ export default function TimedExamPage() {
                                 ))}
                             </div>
                         </div>
-                        <div className="p-4 md:p-6 flex justify-between" style={{ borderTop: '1px solid rgba(59,75,60,0.2)' }}>
+                        <div className="p-4 md:p-6 flex justify-between" style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
                             <button
                                 onClick={() => setCurrentQuestionIndex(Math.max(0, currentQuestionIndex - 1))}
                                 disabled={currentQuestionIndex === 0}
@@ -319,7 +323,7 @@ export default function TimedExamPage() {
                             <button
                                 onClick={() => setCurrentQuestionIndex(Math.min(totalQuestions - 1, currentQuestionIndex + 1))}
                                 disabled={currentQuestionIndex === totalQuestions - 1}
-                                className="px-5 md:px-6 py-2.5 gradient-cta text-background-dark font-bold rounded-xl disabled:opacity-30 text-sm hover:opacity-90 transition-all shadow-[0_4px_12px_rgba(0,247,123,0.15)]"
+                                className="px-5 md:px-6 py-2.5 gradient-cta text-on-primary font-bold rounded-xl disabled:opacity-30 text-sm hover:opacity-90 transition-all "
                             >
                                 הבא ←
                             </button>

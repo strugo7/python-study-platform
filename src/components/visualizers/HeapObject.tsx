@@ -40,20 +40,20 @@ function ListDisplay({ list, isNew }: { list: ListValue; isNew?: boolean }) {
 function DictDisplay({ dict, isNew }: { dict: DictValue; isNew?: boolean }) {
     return (
         <motion.div
-            className="rounded-lg border border-blue-400/30 bg-blue-400/5 overflow-hidden"
+            className="rounded-lg border border-info/30 bg-info/5 overflow-hidden"
             initial={isNew ? { scale: 0.8, opacity: 0 } : { opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.4 }}
         >
-            <div className="flex items-center gap-1 px-2 py-1 bg-blue-400/10 border-b border-blue-400/20">
-                <span className="text-[10px] font-mono text-blue-400/60">{dict.address}</span>
-                <span className="text-[10px] font-bold text-blue-400 ml-auto">dict</span>
+            <div className="flex items-center gap-1 px-2 py-1 bg-info/10 border-b border-info/20">
+                <span className="text-[10px] font-mono text-info/60">{dict.address}</span>
+                <span className="text-[10px] font-bold text-info ml-auto">dict</span>
             </div>
-            <div className="divide-y divide-blue-400/10">
+            <div className="divide-y divide-info/10">
                 {dict.entries.map((entry, idx) => (
                     <div key={idx} className="flex items-center gap-2 px-2 py-1">
-                        <span className="text-xs font-mono text-yellow-300">{`'${entry.key}'`}</span>
-                        <span className="text-blue-400/40 text-xs">&rarr;</span>
+                        <span className="text-xs font-mono text-warning">{`'${entry.key}'`}</span>
+                        <span className="text-info/40 text-xs">&rarr;</span>
                         <span className="text-sm font-bold text-white">
                             {entry.value === null ? 'None' : String(entry.value)}
                         </span>

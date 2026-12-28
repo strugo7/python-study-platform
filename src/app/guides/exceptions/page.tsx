@@ -3,6 +3,7 @@
 import Header from "@/components/Header";
 import Link from "next/link";
 import { useState } from "react";
+import { ChevronLeft, ChevronsUpDown, ChevronsDownUp, TriangleAlert, ListTree, ListOrdered, ShieldAlert, Lightbulb, X, Check } from "lucide-react";
 
 // Exception node interface
 interface ExceptionNode {
@@ -148,30 +149,30 @@ function TreeNode({ node, depth = 0, expanded, toggleExpand }: TreeNodeProps) {
     return (
         <div className="select-none">
             <div
-                className={`flex items-center gap-2 p-2.5 rounded-xl cursor-pointer transition-all ${node.highlight ? 'shadow-[0_0_16px_rgba(0,247,123,0.08)]' : 'hover:bg-surface-container-highest'
+                className={`flex items-center gap-2 p-2.5 rounded-xl cursor-pointer transition-all ${node.highlight ? '' : 'hover:bg-surface-container-highest'
                     }`}
                 style={{
                     marginRight: `${depth * 24}px`,
-                    background: node.highlight ? 'rgba(0,247,123,0.1)' : undefined,
-                    border: node.highlight ? '1px solid rgba(0,247,123,0.2)' : '1px solid transparent',
+                    background: node.highlight ? 'rgb(var(--primary-rgb) / 0.1)' : undefined,
+                    border: node.highlight ? '1px solid rgb(var(--primary-rgb) / 0.2)' : '1px solid transparent',
                 }}
                 onClick={() => hasChildren && toggleExpand(node.name)}
             >
                 {hasChildren ? (
-                    <span className={`text-primary transition-transform ${isExpanded ? 'rotate-90' : ''}`}>
-                        ▶
+                    <span className={`text-primary transition-transform ${isExpanded ? '-rotate-90' : ''}`}>
+                        <ChevronLeft aria-hidden="true" className="w-4 h-4 shrink-0" />
                     </span>
                 ) : (
                     <span className="w-4"></span>
                 )}
-                <code className={`font-bold text-sm md:text-base ${node.common ? 'text-orange-400' : node.highlight ? 'text-primary' : 'text-on-surface'}`}>
+                <code className={`font-bold text-sm md:text-base ${node.common ? 'text-warning' : node.highlight ? 'text-primary' : 'text-on-surface'}`}>
                     {node.name}
                 </code>
-                {node.common && <span className="text-xs text-orange-400 px-1.5 md:px-2 py-0.5 rounded" style={{ background: 'rgba(249,115,22,0.12)' }}>נפוץ</span>}
+                {node.common && <span className="text-xs text-warning px-1.5 md:px-2 py-0.5 rounded" style={{ background: 'rgb(var(--warning-rgb) / 0.12)' }}>נפוץ</span>}
                 <span className="text-on-surface-variant text-xs md:text-sm mr-2 hidden md:inline">- {node.description}</span>
             </div>
             {hasChildren && isExpanded && (
-                <div className="mr-4" style={{ borderRight: '1px solid rgba(59,75,60,0.2)' }}>
+                <div className="mr-4" style={{ borderRight: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
                     {node.children.map((child) => (
                         <TreeNode
                             key={child.name}
@@ -284,7 +285,7 @@ export default function ExceptionsGuide() {
                 <div className="max-w-5xl mx-auto">
                     {/* Header */}
                     <div className="text-center mb-8 md:mb-12">
-                        <h1 className="font-display text-2xl md:text-4xl font-black mb-3 text-on-surface">🌳 עץ החריגות בפייתון</h1>
+                        <h1 className="font-display text-2xl md:text-4xl font-black mb-3 text-on-surface">עץ החריגות בפייתון</h1>
                         <p className="text-on-surface-variant text-sm md:text-lg">היררכיית החריגות וסדר התפיסה</p>
                     </div>
 
@@ -292,23 +293,25 @@ export default function ExceptionsGuide() {
                     <div className="flex gap-3 mb-6">
                         <button
                             onClick={expandAll}
-                            className="px-4 py-2 rounded-xl text-sm font-bold text-primary hover:opacity-90 transition-all"
-                            style={{ background: 'rgba(0,247,123,0.1)' }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-primary hover:opacity-90 transition-all"
+                            style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}
                         >
-                            📂 פתח הכל
+                            <ChevronsUpDown aria-hidden="true" className="w-4 h-4 shrink-0" />
+                            פתח הכל
                         </button>
                         <button
                             onClick={collapseAll}
-                            className="px-4 py-2 rounded-xl text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all"
                             style={{ background: 'var(--surface-container-highest)' }}
                         >
-                            📁 סגור הכל
+                            <ChevronsDownUp aria-hidden="true" className="w-4 h-4 shrink-0" />
+                            סגור הכל
                         </button>
                     </div>
 
                     {/* Important Note */}
-                    <div className="rounded-2xl p-5 mb-7" style={{ background: 'rgba(249,115,22,0.08)', border: '1px solid rgba(249,115,22,0.2)' }}>
-                        <p className="text-orange-400 font-bold mb-1">⚠️ חשוב למבחן!</p>
+                    <div className="rounded-2xl p-5 mb-7" style={{ background: 'rgb(var(--warning-rgb) / 0.08)', border: '1px solid rgb(var(--warning-rgb) / 0.2)' }}>
+                        <p className="flex items-center gap-2 text-warning font-bold mb-1"><TriangleAlert aria-hidden="true" className="w-4 h-4 shrink-0" /> חשוב למבחן!</p>
                         <p className="text-on-surface-variant text-sm">
                             בבלוקי try-except, צריך לתפוס את החריגות הספציפיות <strong className="text-on-surface">לפני</strong> הכלליות.
                             ZeroDivisionError יורש מ-ArithmeticError, לכן אם ArithmeticError מופיע ראשון - הוא יתפוס גם ZeroDivisionError!
@@ -318,7 +321,7 @@ export default function ExceptionsGuide() {
                     {/* Tree Section */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">🌲</span> מבנה ההיררכיה
+                            <ListTree aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> מבנה ההיררכיה
                         </h2>
                         <div className="rounded-2xl p-4 md:p-5 overflow-x-auto" style={{ background: 'var(--surface-container)' }}>
                             <TreeNode
@@ -328,14 +331,14 @@ export default function ExceptionsGuide() {
                             />
                         </div>
                         <p className="text-xs text-on-surface-variant mt-3">
-                            💡 לחץ על חץ כדי לפתוח/לסגור. חריגות <span className="text-orange-400">בכתום</span> הן הנפוצות ביותר.
+                            <Lightbulb aria-hidden="true" className="w-3.5 h-3.5 inline-block align-[-2px] text-primary" /> לחץ על חץ כדי לפתוח/לסגור. חריגות <span className="text-warning">בכתום</span> הן הנפוצות ביותר.
                         </p>
                     </section>
 
                     {/* Order Example */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">📋</span> סדר תפיסת חריגות
+                            <ListOrdered aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> סדר תפיסת חריגות
                         </h2>
                         <div className="rounded-2xl overflow-hidden relative" style={{ background: 'var(--surface-container-lowest)' }}>
                             <div className="absolute top-0 left-0 w-0.5 h-full gradient-cta" />
@@ -348,7 +351,7 @@ export default function ExceptionsGuide() {
                     {/* Common Examples */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">🔥</span> חריגות נפוצות ואיך לטפל בהן
+                            <ShieldAlert aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> חריגות נפוצות ואיך לטפל בהן
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             {commonExamples.map((ex) => (
@@ -357,17 +360,17 @@ export default function ExceptionsGuide() {
                                     className="rounded-2xl overflow-hidden"
                                     style={{ background: 'var(--surface-container)' }}
                                 >
-                                    <div className="p-3.5" style={{ background: 'rgba(239,68,68,0.08)', borderBottom: '1px solid rgba(59,75,60,0.2)' }}>
-                                        <code className="text-red-400 font-bold">{ex.exception}</code>
+                                    <div className="p-3.5" style={{ background: 'rgb(var(--error-rgb) / 0.08)', borderBottom: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
+                                        <code className="text-error font-bold">{ex.exception}</code>
                                     </div>
                                     <div className="p-5">
-                                        <p className="text-xs text-on-surface-variant mb-2">❌ גורם לשגיאה:</p>
+                                        <p className="flex items-center gap-1.5 text-xs text-on-surface-variant mb-2"><X aria-hidden="true" className="w-3.5 h-3.5 text-error" /> גורם לשגיאה:</p>
                                         <pre className="p-3 rounded-xl text-xs mb-4 overflow-x-auto text-left text-on-surface" dir="ltr" style={{ background: 'var(--surface-container-lowest)' }}>
                                             <code>{ex.code}</code>
                                         </pre>
-                                        <p className="text-xs text-on-surface-variant mb-2">✅ פתרון:</p>
-                                        <pre className="p-3 rounded-xl text-xs overflow-x-auto text-left" dir="ltr" style={{ background: 'rgba(0,247,123,0.06)' }}>
-                                            <code className="text-green-400">{ex.fix}</code>
+                                        <p className="flex items-center gap-1.5 text-xs text-on-surface-variant mb-2"><Check aria-hidden="true" className="w-3.5 h-3.5 text-success" /> פתרון:</p>
+                                        <pre className="p-3 rounded-xl text-xs overflow-x-auto text-left" dir="ltr" style={{ background: 'rgb(var(--success-rgb) / 0.06)' }}>
+                                            <code className="text-success">{ex.fix}</code>
                                         </pre>
                                     </div>
                                 </div>

@@ -7,6 +7,8 @@ import { questionBank, generateExam, getCategories, type ExamQuestion } from "@/
 import { fixCodeDirection, renderNewlines } from "@/utils/bidi";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import ResultIcon from "@/components/ResultIcon";
+import { Play, RotateCcw, TriangleAlert, CircleCheck, CircleX, FileText } from "lucide-react";
 
 function AdvancedExamContent() {
     const searchParams = useSearchParams();
@@ -105,8 +107,8 @@ function AdvancedExamContent() {
                         className="max-w-lg w-full rounded-2xl p-8 text-center"
                         style={{ background: 'var(--surface-container-high)' }}
                     >
-                        <div className="text-7xl mb-6">
-                            {percentage >= 90 ? '🏆' : percentage >= 70 ? '🎉' : percentage >= 55 ? '👍' : '📚'}
+                        <div className="mb-6">
+                            <ResultIcon percentage={percentage} passAt={55} />
                         </div>
                         <h1 className="font-display text-3xl font-black mb-2 text-on-surface">{grade}</h1>
                         <p className="text-on-surface-variant text-lg mb-6">
@@ -114,8 +116,8 @@ function AdvancedExamContent() {
                         </p>
 
                         <div className="rounded-xl p-6 mb-6" style={{ background: 'var(--surface-container-lowest)' }}>
-                            <div className={`font-display text-6xl font-black mb-2 ${percentage >= 55 ? '' : 'text-red-400'}`}
-                                 style={percentage >= 55 ? { background: 'linear-gradient(135deg, #00f77b, #63ff93)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } : {}}>
+                            <div className={`font-display text-6xl font-black mb-2 ${percentage >= 55 ? '' : 'text-error'}`}
+                                 style={percentage >= 55 ? { background: 'var(--primary)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } : {}}>
                                 {percentage}%
                             </div>
                             <p className="text-on-surface-variant text-lg">
@@ -135,7 +137,7 @@ function AdvancedExamContent() {
                                 return (
                                     <div key={cat} className="flex justify-between items-center text-sm py-1">
                                         <span className="text-on-surface-variant">{cat}</span>
-                                        <span className={catCorrect === catQuestions.length ? 'text-green-400' : 'text-on-surface'}>
+                                        <span className={catCorrect === catQuestions.length ? 'text-success' : 'text-on-surface'}>
                                             {catCorrect}/{catQuestions.length}
                                         </span>
                                     </div>
@@ -146,21 +148,23 @@ function AdvancedExamContent() {
                         <div className="flex flex-col gap-3">
                             <button
                                 onClick={startNewExam}
-                                className="w-full gradient-cta text-background-dark py-4 rounded-xl font-bold hover:opacity-90 transition-opacity text-lg shadow-[0_4px_16px_rgba(0,247,123,0.2)]"
+                                className="w-full flex items-center justify-center gap-2 gradient-cta text-on-primary py-4 rounded-xl font-bold hover:opacity-90 transition-opacity text-lg"
                             >
-                                🎯 התחל מבחן חדש
+                                <Play aria-hidden="true" className="w-4 h-4 shrink-0" />
+                                התחל מבחן חדש
                             </button>
                             <button
                                 onClick={restartExam}
-                                className="w-full py-3 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-colors"
-                                style={{ border: '1px solid rgba(59,75,60,0.3)' }}
+                                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-colors"
+                                style={{ border: '1px solid rgb(var(--outline-rgb) / 0.3)' }}
                             >
-                                🔄 נסה את המבחן הזה שוב
+                                <RotateCcw aria-hidden="true" className="w-4 h-4 shrink-0" />
+                                נסה את המבחן הזה שוב
                             </button>
                             <Link
                                 href="/"
                                 className="w-full py-3 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-colors inline-block text-center"
-                                style={{ border: '1px solid rgba(59,75,60,0.3)' }}
+                                style={{ border: '1px solid rgb(var(--outline-rgb) / 0.3)' }}
                             >
                                 חזרה לדף הבית
                             </Link>
@@ -178,21 +182,22 @@ function AdvancedExamContent() {
             <Header />
 
             {/* Exam Info Bar — glassmorphism */}
-            <div className="glass py-3 px-6 sticky top-[56px] z-40" style={{ borderBottom: '1px solid rgba(59,75,60,0.15)' }}>
+            <div className="glass py-3 px-6 sticky top-[56px] z-40" style={{ borderBottom: '1px solid rgb(var(--outline-rgb) / 0.15)' }}>
                 <div className="max-w-4xl mx-auto flex items-center justify-between">
                     <div className="flex items-center gap-4">
                         <span className="font-display text-lg font-bold text-on-surface">מבחן מסכם #{examNumber}</span>
                         <span className="text-on-surface-variant text-sm">
-                            20 שאלות • {currentQuestion.difficulty === 'easy' ? '⭐' : currentQuestion.difficulty === 'medium' ? '⭐⭐' : '⭐⭐⭐'}
+                            20 שאלות • רמה: {currentQuestion.difficulty === 'easy' ? 'קלה' : currentQuestion.difficulty === 'medium' ? 'בינונית' : 'קשה'}
                         </span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <span className="text-xs px-3 py-1 rounded-full text-primary" style={{ background: 'rgba(0,247,123,0.1)' }}>
+                        <span className="text-xs px-3 py-1 rounded-full text-primary" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>
                             {currentQuestion.category}
                         </span>
                         {currentQuestion.trapProfile && (
-                            <span className="text-xs px-3 py-1 rounded-full text-orange-400" style={{ background: 'rgba(249,115,22,0.12)' }}>
-                                ⚠️ {currentQuestion.trapProfile}
+                            <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full text-warning" style={{ background: 'rgb(var(--warning-rgb) / 0.12)' }}>
+                                <TriangleAlert aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                                {currentQuestion.trapProfile}
                             </span>
                         )}
                     </div>
@@ -202,7 +207,7 @@ function AdvancedExamContent() {
             {/* Progress bar — signature gradient */}
             <div className="h-1" style={{ background: 'var(--surface-container-highest)' }}>
                 <motion.div
-                    className="h-full gradient-cta progress-glow"
+                    className="h-full gradient-cta"
                     initial={{ width: 0 }}
                     animate={{ width: `${((currentQuestionIndex + 1) / examQuestions.length) * 100}%` }}
                 />
@@ -216,8 +221,9 @@ function AdvancedExamContent() {
                         <span className="text-on-surface-variant">
                             שאלה {currentQuestionIndex + 1} מתוך {examQuestions.length}
                         </span>
-                        <span className="text-on-surface-variant text-sm">
-                            ✅ {score} נכונות
+                        <span className="flex items-center gap-1.5 text-on-surface-variant text-sm">
+                            <CircleCheck aria-hidden="true" className="w-4 h-4 text-success" />
+                            {score} נכונות
                         </span>
                     </div>
 
@@ -250,14 +256,14 @@ function AdvancedExamContent() {
 
                                 if (showResult) {
                                     if (idx === currentQuestion.correctAnswer) {
-                                        bgStyle = { background: 'rgba(0,247,123,0.12)' };
-                                        extraClass = "shadow-[0_0_16px_rgba(0,247,123,0.08)]";
+                                        bgStyle = { background: 'rgb(var(--success-rgb) / 0.12)' };
+                                        extraClass = "";
                                     } else if (idx === selectedAnswer && idx !== currentQuestion.correctAnswer) {
-                                        bgStyle = { background: 'rgba(255,180,171,0.1)' };
+                                        bgStyle = { background: 'rgb(var(--error-rgb) / 0.1)' };
                                         extraClass = "";
                                     }
                                 } else if (idx === selectedAnswer) {
-                                    bgStyle = { background: 'rgba(0,247,123,0.1)' };
+                                    bgStyle = { background: 'rgb(var(--primary-rgb) / 0.1)' };
                                     extraClass = "";
                                 }
 
@@ -273,11 +279,11 @@ function AdvancedExamContent() {
                                     >
                                         <div className="flex items-center gap-3">
                                             <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 transition-colors ${showResult && idx === currentQuestion.correctAnswer
-                                                    ? 'bg-primary text-background-dark'
+                                                    ? 'bg-success text-on-primary'
                                                     : showResult && idx === selectedAnswer
                                                         ? 'bg-error/20 text-error'
                                                         : idx === selectedAnswer
-                                                            ? 'gradient-cta text-background-dark'
+                                                            ? 'gradient-cta text-on-primary'
                                                             : 'text-on-surface-variant'
                                                 }`} style={!(showResult && idx === currentQuestion.correctAnswer) && !(showResult && idx === selectedAnswer) && idx !== selectedAnswer ? { background: 'var(--surface-container-low)' } : {}}>
                                                 {String.fromCharCode(65 + idx)}
@@ -302,14 +308,16 @@ function AdvancedExamContent() {
                                     exit={{ opacity: 0, height: 0 }}
                                     className="p-5 rounded-2xl mb-6"
                                     style={{
-                                        background: isCorrect ? 'rgba(0,247,123,0.08)' : 'rgba(255,180,171,0.08)',
-                                        border: `1px solid ${isCorrect ? 'rgba(0,247,123,0.2)' : 'rgba(255,180,171,0.2)'}`,
+                                        background: isCorrect ? 'rgb(var(--success-rgb) / 0.08)' : 'rgb(var(--error-rgb) / 0.08)',
+                                        border: `1px solid ${isCorrect ? 'rgb(var(--success-rgb) / 0.2)' : 'rgb(var(--error-rgb) / 0.2)'}`,
                                     }}
                                 >
                                     <div className="flex items-start gap-3">
-                                        <span className="text-2xl">{isCorrect ? '✅' : '❌'}</span>
+                                        {isCorrect
+                                            ? <CircleCheck aria-hidden="true" className="w-6 h-6 shrink-0 text-success" />
+                                            : <CircleX aria-hidden="true" className="w-6 h-6 shrink-0 text-error" />}
                                         <div>
-                                            <p className={`font-bold mb-2 ${isCorrect ? 'text-primary' : 'text-error'}`}>
+                                            <p className={`font-bold mb-2 ${isCorrect ? 'text-success' : 'text-error'}`}>
                                                 {isCorrect ? 'נכון!' : 'לא נכון'}
                                             </p>
                                             <p className="text-on-surface-variant">{currentQuestion.explanation}</p>
@@ -325,14 +333,14 @@ function AdvancedExamContent() {
                                 onClick={handlePrevQuestion}
                                 disabled={currentQuestionIndex === 0}
                                 className="px-6 py-3 rounded-xl font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                                style={{ border: '1px solid rgba(59,75,60,0.2)' }}
+                                style={{ border: '1px solid rgb(var(--outline-rgb) / 0.2)' }}
                             >
                                 ← הקודם
                             </button>
                             <button
                                 onClick={handleSubmitAnswer}
                                 disabled={selectedAnswer === null}
-                                className="flex-1 py-3 rounded-xl font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed gradient-cta text-background-dark hover:opacity-90 shadow-[0_4px_16px_rgba(0,247,123,0.2)]"
+                                className="flex-1 py-3 rounded-xl font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed gradient-cta text-on-primary hover:opacity-90 "
                             >
                                 {showResult
                                     ? (currentQuestionIndex === examQuestions.length - 1 ? 'סיים מבחן' : 'הבא →')
@@ -354,7 +362,7 @@ export default function AdvancedExamPage() {
                 <Header />
                 <main className="flex-1 flex items-center justify-center">
                     <div className="text-center">
-                        <div className="text-6xl mb-4">📝</div>
+                        <FileText aria-hidden="true" strokeWidth={1.5} className="w-14 h-14 mx-auto mb-4 text-primary" />
                         <h1 className="font-display text-2xl font-bold mb-2 text-on-surface">טוען מבחן מסכם...</h1>
                     </div>
                 </main>

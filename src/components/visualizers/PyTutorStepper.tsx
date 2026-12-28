@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import CodeBlock from "../CodeBlock";
 import type { SimVariable, SimStepState, ComplexValue } from "@/data/curriculum.types";
+import { StepForward } from "lucide-react";
 
 // Re-export for backward compat
 export type Variable = SimVariable;
@@ -462,7 +463,7 @@ export default function PyTutorStepper({
             <div className="p-4 border-b border-border-dark flex items-center justify-between">
                 <div>
                     <h3 className="text-lg font-bold flex items-center gap-2">
-                        <span className="text-2xl">🔬</span>
+                        <StepForward aria-hidden="true" className="w-5 h-5 text-primary" />
                         {title}
                     </h3>
                     <p className="text-text-muted text-sm">
@@ -495,8 +496,8 @@ export default function PyTutorStepper({
                         onClick={handlePlay}
                         disabled={!!waitingForInput || isAtEnd}
                         className={`p-2 rounded-lg transition-colors ${isPlaying
-                                ? 'bg-orange-500 hover:bg-orange-600'
-                                : 'bg-primary hover:bg-primary/80 text-background-dark'
+                                ? 'bg-warning hover:bg-warning/80 text-on-primary'
+                                : 'bg-primary hover:bg-primary/80 text-on-primary'
                             } disabled:opacity-30 disabled:cursor-not-allowed`}
                         title={isPlaying ? "עצור" : "הפעל אוטומטי"}
                     >
@@ -532,16 +533,16 @@ export default function PyTutorStepper({
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="px-4 py-2 bg-purple-500/10 border-b border-purple-500/30"
+                        className="px-4 py-2 bg-info/10 border-b border-info/30"
                     >
                         <div className="flex items-center gap-2 text-xs font-mono flex-wrap">
-                            <span className="text-purple-400">Call Stack:</span>
+                            <span className="text-info">Call Stack:</span>
                             {currentState.callStack.map((frame, idx) => (
                                 <span key={idx} className="flex items-center gap-1">
-                                    {idx > 0 && <span className="text-purple-400/50">&rarr;</span>}
+                                    {idx > 0 && <span className="text-info/50">&rarr;</span>}
                                     <span className={`px-2 py-0.5 rounded ${idx === currentState.callStack!.length - 1
-                                            ? 'bg-purple-500/30 text-purple-300'
-                                            : 'bg-purple-500/10 text-purple-400/70'
+                                            ? 'bg-info/30 text-info'
+                                            : 'bg-info/10 text-info/70'
                                         }`}>
                                         {frame}
                                     </span>
@@ -576,11 +577,11 @@ export default function PyTutorStepper({
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="p-4 bg-yellow-500/10 border-b border-yellow-500/30"
+                        className="p-4 bg-warning/10 border-b border-warning/30"
                     >
                         <div className="flex items-center gap-4">
                             <div className="flex-1">
-                                <label className="block text-sm font-medium text-yellow-400 mb-2">
+                                <label className="block text-sm font-medium text-warning mb-2">
                                     {waitingForInput.prompt}
                                 </label>
                                 <div className="flex gap-2">
@@ -590,19 +591,19 @@ export default function PyTutorStepper({
                                         value={inputValue}
                                         onChange={(e) => setInputValue(e.target.value)}
                                         onKeyDown={(e) => e.key === 'Enter' && handleInputSubmit()}
-                                        className="flex-1 px-4 py-2 bg-black/50 border border-yellow-500/50 rounded-lg text-white font-mono focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400"
+                                        className="flex-1 px-4 py-2 bg-black/50 border border-warning/50 rounded-lg text-white font-mono focus:outline-none focus:border-warning focus:ring-1 focus:ring-warning"
                                         placeholder={waitingForInput.wrapperType === 'int' ? 'הכנס מספר שלם...' : 'הכנס ערך...'}
                                         dir="ltr"
                                     />
                                     <button
                                         onClick={handleInputSubmit}
                                         disabled={!inputValue}
-                                        className="px-6 py-2 bg-yellow-500 hover:bg-yellow-600 text-black font-bold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="px-6 py-2 bg-warning hover:bg-warning text-black font-bold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         שלח
                                     </button>
                                 </div>
-                                <p className="text-xs text-yellow-400/70 mt-2">
+                                <p className="text-xs text-warning/70 mt-2">
                                     הקלד ערך ולחץ Enter או לחץ על &ldquo;שלח&rdquo;
                                 </p>
                             </div>
@@ -628,7 +629,7 @@ export default function PyTutorStepper({
                     </h4>
                     <div className="bg-black rounded-lg p-3 font-mono text-sm">
                         {currentState.output.map((line, idx) => (
-                            <div key={idx} className="text-green-400">{line}</div>
+                            <div key={idx} className="text-success">{line}</div>
                         ))}
                     </div>
                 </div>

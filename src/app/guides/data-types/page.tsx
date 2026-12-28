@@ -2,6 +2,7 @@
 
 import Header from "@/components/Header";
 import Link from "next/link";
+import { Boxes, Table2, RefreshCw, CircleSlash, TriangleAlert, Check, X, Lightbulb } from "lucide-react";
 
 // Data types information
 const dataTypes = [
@@ -167,14 +168,14 @@ export default function DataTypesGuide() {
                 <div className="max-w-5xl mx-auto">
                     {/* Header */}
                     <div className="text-center mb-8 md:mb-12">
-                        <h1 className="font-display text-2xl md:text-4xl font-black mb-3 text-on-surface">📚 מילון טיפוסי נתונים</h1>
+                        <h1 className="font-display text-2xl md:text-4xl font-black mb-3 text-on-surface">מילון טיפוסי נתונים</h1>
                         <p className="text-on-surface-variant text-sm md:text-lg">כל מה שצריך לדעת על טיפוסי נתונים בפייתון</p>
                     </div>
 
                     {/* Data Types Grid */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">📦</span> טיפוסי הנתונים העיקריים
+                            <Boxes aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> טיפוסי הנתונים העיקריים
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                             {dataTypes.map((dt) => (
@@ -185,8 +186,8 @@ export default function DataTypesGuide() {
                                 >
                                     <div className="flex items-center justify-between mb-3">
                                         <h3 className="font-display text-lg md:text-xl font-bold text-primary">{dt.name}</h3>
-                                        <span className={`text-xs px-2.5 py-1 rounded-full ${dt.mutable ? 'text-orange-400' : 'text-blue-400'}`}
-                                              style={{ background: dt.mutable ? 'rgba(249,115,22,0.12)' : 'rgba(96,165,250,0.12)' }}>
+                                        <span className={`text-xs px-2.5 py-1 rounded-full ${dt.mutable ? 'text-warning' : 'text-info'}`}
+                                              style={{ background: dt.mutable ? 'rgb(var(--warning-rgb) / 0.12)' : 'rgb(var(--info-rgb) / 0.12)' }}>
                                             {dt.mutable ? 'Mutable' : 'Immutable'}
                                         </span>
                                     </div>
@@ -206,14 +207,15 @@ export default function DataTypesGuide() {
                                         <p className="text-xs text-on-surface-variant/60 mb-1.5 tracking-widest uppercase">פעולות:</p>
                                         <div className="flex flex-wrap gap-1.5">
                                             {dt.operations.map((op, i) => (
-                                                <span key={i} className="text-xs text-primary px-2 py-0.5 rounded" style={{ background: 'rgba(0,247,123,0.1)' }}>{op}</span>
+                                                <span key={i} className="text-xs text-primary px-2 py-0.5 rounded" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>{op}</span>
                                             ))}
                                         </div>
                                     </div>
 
                                     {dt.notes && (
-                                        <p className="text-xs text-orange-400 p-2.5 rounded-lg" style={{ background: 'rgba(249,115,22,0.08)' }}>
-                                            ⚠️ {dt.notes}
+                                        <p className="flex items-start gap-1.5 text-xs text-warning p-2.5 rounded-lg" style={{ background: 'rgb(var(--warning-rgb) / 0.08)' }}>
+                                            <TriangleAlert aria-hidden="true" className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                                            <span>{dt.notes}</span>
                                         </p>
                                     )}
                                 </div>
@@ -224,13 +226,13 @@ export default function DataTypesGuide() {
                     {/* Comprehensive Operations Table */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">📊</span> טבלת פעולות מקיפה
+                            <Table2 aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> טבלת פעולות מקיפה
                         </h2>
                         <p className="text-on-surface-variant mb-5 text-sm">כל הפעולות החשובות לפי טיפוס - מתוך חומרי המרצה</p>
                         <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-container)' }}>
                             <table className="w-full text-xs md:text-sm">
                                 <thead>
-                                    <tr style={{ background: 'rgba(0,247,123,0.08)' }}>
+                                    <tr style={{ background: 'rgb(var(--primary-rgb) / 0.08)' }}>
                                         <th className="p-3 md:p-4 text-right font-bold text-primary">טיפוס</th>
                                         <th className="p-3 md:p-4 text-right font-bold text-on-surface">פעולה</th>
                                         <th className="p-3 md:p-4 text-right font-bold text-on-surface">דוגמה</th>
@@ -247,22 +249,22 @@ export default function DataTypesGuide() {
                                                 className="transition-colors hover:bg-surface-container-high"
                                                 style={{
                                                     background: isFirstOfType ? 'var(--surface-container-low)' : undefined,
-                                                    borderTop: '1px solid rgba(59,75,60,0.15)',
+                                                    borderTop: '1px solid rgb(var(--outline-rgb) / 0.15)',
                                                 }}>
                                                 <td className="p-3 md:p-4">
                                                     {isFirstOfType && (
                                                         <code className="text-primary font-bold">{row.type}</code>
                                                     )}
                                                 </td>
-                                                <td className="p-3 md:p-4"><code className="text-blue-400">{row.operation}</code></td>
-                                                <td className="p-3 md:p-4"><code className="text-green-400 text-xs">{row.example}</code></td>
-                                                <td className="p-3 md:p-4"><code className="text-orange-400">{row.result}</code></td>
+                                                <td className="p-3 md:p-4"><code className="text-info">{row.operation}</code></td>
+                                                <td className="p-3 md:p-4"><code className="text-success text-xs">{row.example}</code></td>
+                                                <td className="p-3 md:p-4"><code className="text-warning">{row.result}</code></td>
                                                 <td className="p-3 md:p-4 text-on-surface-variant text-xs hidden md:table-cell">{row.explanation}</td>
                                                 <td className="p-3 md:p-4 text-center">
                                                     {row.mutable ? (
-                                                        <span className="text-green-400">✅</span>
+                                                        <Check aria-label="כן" className="w-4 h-4 inline-block text-success" />
                                                     ) : (
-                                                        <span className="text-red-400">❌</span>
+                                                        <X aria-label="לא" className="w-4 h-4 inline-block text-error" />
                                                     )}
                                                 </td>
                                             </tr>
@@ -272,15 +274,15 @@ export default function DataTypesGuide() {
                             </table>
                         </div>
                         <div className="mt-4 flex gap-4 text-xs text-on-surface-variant">
-                            <span><span className="text-green-400">✅</span> Mutable = משנה את האובייקט המקורי</span>
-                            <span><span className="text-red-400">❌</span> Immutable = יוצר אובייקט חדש</span>
+                            <span className="inline-flex items-center gap-1.5"><Check aria-hidden="true" className="w-4 h-4 text-success" /> Mutable = משנה את האובייקט המקורי</span>
+                            <span className="inline-flex items-center gap-1.5"><X aria-hidden="true" className="w-4 h-4 text-error" /> Immutable = יוצר אובייקט חדש</span>
                         </div>
                     </section>
 
                     {/* Type Conversions */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">🔄</span> המרות בין טיפוסים
+                            <RefreshCw aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> המרות בין טיפוסים
                         </h2>
                         <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-container)' }}>
                             <table className="w-full text-sm">
@@ -295,12 +297,12 @@ export default function DataTypesGuide() {
                                 </thead>
                                 <tbody>
                                     {conversionTable.map((row, i) => (
-                                        <tr key={i} className="hover:bg-surface-container-high transition-colors" style={{ borderTop: '1px solid rgba(59,75,60,0.15)' }}>
-                                            <td className="p-3"><code className="text-blue-400">{row.from}</code></td>
-                                            <td className="p-3"><code className="text-green-400">{row.to}</code></td>
+                                        <tr key={i} className="hover:bg-surface-container-high transition-colors" style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.15)' }}>
+                                            <td className="p-3"><code className="text-info">{row.from}</code></td>
+                                            <td className="p-3"><code className="text-success">{row.to}</code></td>
                                             <td className="p-3"><code className="text-primary">{row.func}</code></td>
                                             <td className="p-3"><code className="text-on-surface">{row.result}</code></td>
-                                            <td className="p-3 text-orange-400 text-xs">{row.warning}</td>
+                                            <td className="p-3 text-warning text-xs">{row.warning}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -311,18 +313,18 @@ export default function DataTypesGuide() {
                     {/* Falsy Values */}
                     <section className="mb-10 md:mb-14">
                         <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <span className="text-primary">❌</span> ערכי Falsy
+                            <CircleSlash aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> ערכי Falsy
                         </h2>
                         <p className="text-on-surface-variant mb-5">ערכים אלו נחשבים כ-False בתנאי if:</p>
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                             {falsyValues.map((fv, i) => (
                                 <div key={i} className="rounded-xl p-4 text-center ghost-border" style={{ background: 'var(--surface-container-high)' }}>
-                                    <code className="text-lg font-bold text-red-400">{fv.value}</code>
+                                    <code className="text-lg font-bold text-error">{fv.value}</code>
                                     <p className="text-xs text-on-surface-variant mt-1">{fv.type}</p>
                                 </div>
                             ))}
                         </div>
-                        <p className="text-sm text-on-surface-variant mt-4">💡 כל ערך אחר נחשב Truthy (True)</p>
+                        <p className="flex items-center gap-1.5 text-sm text-on-surface-variant mt-4"><Lightbulb aria-hidden="true" className="w-4 h-4 text-primary shrink-0" /> כל ערך אחר נחשב Truthy (True)</p>
                     </section>
 
                     {/* Back Link */}

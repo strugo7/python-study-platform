@@ -54,7 +54,7 @@ export default function Dashboard() {
               </div>
               <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--surface-container-highest)' }}>
                 <motion.div
-                  className="h-full rounded-full gradient-cta progress-glow"
+                  className="h-full rounded-full gradient-cta"
                   initial={{ width: 0 }}
                   animate={{ width: `${progressPercent}%` }}
                   transition={{ duration: 1.2, delay: 0.4, ease: [0.25, 1, 0.5, 1] }}
@@ -87,10 +87,10 @@ export default function Dashboard() {
                 {/* Card Header — gradient tonal */}
                 <div
                   className="relative p-6"
-                  style={{ background: 'linear-gradient(135deg, rgba(0,247,123,0.08) 0%, transparent 70%)' }}
+                  style={{ background: 'linear-gradient(135deg, rgb(var(--primary-rgb) / 0.08) 0%, transparent 70%)' }}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="w-11 h-11 flex items-center justify-center rounded-xl gradient-cta text-background-dark text-lg font-black">
+                    <span className="w-11 h-11 flex items-center justify-center rounded-xl gradient-cta text-on-primary text-lg font-black">
                       {module.id}
                     </span>
                     <div>
@@ -119,7 +119,7 @@ export default function Dashboard() {
                   )}
 
                   {/* Stats */}
-                  <div className="flex gap-4 mt-auto pt-4" style={{ borderTop: '1px solid rgba(59,75,60,0.2)' }}>
+                  <div className="flex gap-4 mt-auto pt-4" style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
                     <div className="flex items-center gap-1.5 text-xs text-on-surface-variant">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -139,7 +139,7 @@ export default function Dashboard() {
                     <Link
                       href={`/learn/${module.id}`}
                       className="flex-1 text-primary text-sm font-bold py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 hover:opacity-90"
-                      style={{ background: 'rgba(0,247,123,0.1)' }}
+                      style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -149,7 +149,7 @@ export default function Dashboard() {
                     </Link>
                     <Link
                       href={`/exam?module=${module.id}`}
-                      className="flex-1 gradient-cta text-background-dark font-bold py-2.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 hover:opacity-90 hover:shadow-[0_4px_16px_rgba(0,247,123,0.2)]"
+                      className="flex-1 gradient-cta text-on-primary font-bold py-2.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 hover:opacity-90 "
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -166,14 +166,14 @@ export default function Dashboard() {
           <motion.div
             className="mt-14 p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8"
             style={{
-              background: 'linear-gradient(135deg, rgba(0,247,123,0.12) 0%, rgba(0,247,123,0.04) 60%, transparent 100%)',
+              background: 'linear-gradient(135deg, rgb(var(--primary-rgb) / 0.12) 0%, rgb(var(--primary-rgb) / 0.04) 60%, transparent 100%)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
           >
             <div className="flex items-center gap-5">
-              <div className="size-14 rounded-2xl gradient-cta flex items-center justify-center text-background-dark shadow-[0_8px_24px_rgba(0,247,123,0.25)]">
+              <div className="size-14 rounded-2xl gradient-cta flex items-center justify-center text-on-primary ">
                 <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                 </svg>
@@ -189,13 +189,13 @@ export default function Dashboard() {
               <Link
                 href="/exam"
                 className="flex-1 md:flex-none px-6 py-3 rounded-xl text-primary font-bold text-sm transition-all text-center hover:bg-primary/10"
-                style={{ border: '1px solid rgba(0,247,123,0.3)' }}
+                style={{ border: '1px solid rgb(var(--primary-rgb) / 0.3)' }}
               >
                 תרגול אקראי
               </Link>
               <Link
                 href="/exam/final"
-                className="flex-1 md:flex-none px-6 py-3 gradient-cta text-background-dark font-black rounded-xl hover:opacity-90 transition-all text-center text-sm shadow-[0_4px_20px_rgba(0,247,123,0.2)]"
+                className="flex-1 md:flex-none px-6 py-3 gradient-cta text-on-primary font-black rounded-xl hover:opacity-90 transition-all text-center text-sm "
               >
                 מבחנים מסכמים
               </Link>
@@ -206,7 +206,7 @@ export default function Dashboard() {
       </main>
 
       {/* Mobile Bottom Nav — glassmorphism */}
-      <footer className="lg:hidden fixed bottom-0 left-0 right-0 glass py-3 px-6 flex justify-around items-center z-50" style={{ borderTop: '1px solid rgba(59,75,60,0.2)' }}>
+      <footer className="lg:hidden fixed bottom-0 left-0 right-0 glass py-3 px-6 flex justify-around items-center z-50" style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
         <button className="flex flex-col items-center gap-1 text-primary">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />

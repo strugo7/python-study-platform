@@ -7,6 +7,7 @@ import QuizQuestion from "@/components/exam/QuizQuestion";
 import { getRandomExamQuestions, getQuestionsByModule, getModuleById, getAllModules } from "@/data/curriculumLoader";
 import Link from "next/link";
 import type { PracticeQuestion } from "@/data/curriculum.types";
+import ResultIcon from "@/components/ResultIcon";
 
 function convertToQuizFormat(q: PracticeQuestion & { moduleId?: number; moduleTitle?: string }) {
     return {
@@ -118,7 +119,7 @@ function ExamContent() {
                 <main className="flex-1 flex items-center justify-center">
                     <div className="text-center">
                         <div className="w-16 h-16 rounded-2xl gradient-cta flex items-center justify-center mx-auto mb-6 animate-pulse-glow">
-                            <svg className="w-8 h-8 text-background-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-8 h-8 text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13" />
                             </svg>
                         </div>
@@ -137,8 +138,8 @@ function ExamContent() {
                 <Header />
                 <main className="flex-1 flex items-center justify-center p-6">
                     <div className="max-w-md w-full rounded-2xl p-10 text-center" style={{ background: 'var(--surface-container-high)' }}>
-                        <div className="text-5xl mb-6">
-                            {percentage >= 80 ? '🏆' : percentage >= 60 ? '👍' : '📖'}
+                        <div className="mb-6">
+                            <ResultIcon percentage={percentage} passAt={60} excellentAt={80} />
                         </div>
                         <h1 className="font-display text-3xl font-black mb-2 text-on-surface">
                             {percentage >= 80 ? 'מצוין!' : percentage >= 60 ? 'כל הכבוד!' : 'יש מקום לשיפור'}
@@ -159,14 +160,14 @@ function ExamContent() {
                         <div className="flex flex-col gap-3">
                             <button
                                 onClick={handleRestart}
-                                className="w-full gradient-cta text-background-dark py-3 rounded-xl font-bold hover:opacity-90 transition-opacity shadow-[0_4px_16px_rgba(0,247,123,0.2)]"
+                                className="w-full gradient-cta text-on-primary py-3 rounded-xl font-bold hover:opacity-90 transition-opacity "
                             >
                                 נסה שוב
                             </button>
                             <Link
                                 href="/"
                                 className="w-full py-3 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-colors"
-                                style={{ border: '1px solid rgba(59,75,60,0.3)' }}
+                                style={{ border: '1px solid rgb(var(--outline-rgb) / 0.3)' }}
                             >
                                 חזרה לדף הבית
                             </Link>
@@ -182,14 +183,14 @@ function ExamContent() {
             <Header />
 
             {/* Module Filter Bar — glass panel with tonal chips */}
-            <div className="glass py-3 px-6 sticky top-[56px] z-40" style={{ borderBottom: '1px solid rgba(59,75,60,0.15)' }}>
+            <div className="glass py-3 px-6 sticky top-[56px] z-40" style={{ borderBottom: '1px solid rgb(var(--outline-rgb) / 0.15)' }}>
                 <div className="flex items-center gap-3 overflow-x-auto">
                     <span className="text-on-surface-variant text-xs font-medium shrink-0 tracking-widest uppercase">סנן:</span>
                     <Link
                         href="/exam"
                         className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 ${
                             !moduleId
-                                ? 'gradient-cta text-background-dark shadow-[0_2px_8px_rgba(0,247,123,0.2)]'
+                                ? 'gradient-cta text-on-primary '
                                 : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
                         }`}
                     >
@@ -201,7 +202,7 @@ function ExamContent() {
                             href={`/exam?module=${m.id}`}
                             className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all shrink-0 ${
                                 moduleId === String(m.id)
-                                    ? 'gradient-cta text-background-dark shadow-[0_2px_8px_rgba(0,247,123,0.2)]'
+                                    ? 'gradient-cta text-on-primary '
                                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
                             }`}
                         >
@@ -232,7 +233,7 @@ function ExamContent() {
                     <p className="text-xs text-on-surface-variant mb-2">קונספטים מצטברים:</p>
                     <div className="flex flex-wrap gap-2">
                         {currentQuestion.cumulativeConcepts.map((concept, idx) => (
-                            <span key={idx} className="text-xs text-primary px-2 py-1 rounded-full" style={{ background: 'rgba(0,247,123,0.1)' }}>
+                            <span key={idx} className="text-xs text-primary px-2 py-1 rounded-full" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>
                                 {concept}
                             </span>
                         ))}

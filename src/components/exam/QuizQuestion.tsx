@@ -60,7 +60,7 @@ export default function QuizQuestion({
                 </div>
                 <div className="h-1.5 w-full rounded-full overflow-hidden" style={{ background: 'var(--surface-container-highest)' }}>
                     <motion.div
-                        className="h-full gradient-cta progress-glow rounded-full"
+                        className="h-full gradient-cta rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${progressPercentage}%` }}
                         transition={{ duration: 0.5 }}
@@ -119,7 +119,7 @@ export default function QuizQuestion({
                             <div
                                 className={`rounded-full p-1.5 shrink-0 mt-0.5 ${
                                     isCorrect
-                                        ? "bg-primary text-background-dark"
+                                        ? "bg-success text-on-primary"
                                         : "bg-error/20 text-error"
                                 }`}
                             >
@@ -134,7 +134,7 @@ export default function QuizQuestion({
                                 )}
                             </div>
                             <div>
-                                <h4 className={`font-bold text-lg mb-1 ${isCorrect ? "text-primary" : "text-error"}`}>
+                                <h4 className={`font-bold text-lg mb-1 ${isCorrect ? "text-success" : "text-error"}`}>
                                     {isCorrect ? "תשובה נכונה!" : "תשובה שגויה"}
                                 </h4>
                                 <p className="text-on-surface leading-relaxed">{feedbackText}</p>
@@ -157,11 +157,11 @@ export default function QuizQuestion({
 
                         // Compute background class based on state
                         const bgStyle = showAsCorrect
-                            ? { background: 'rgba(0, 247, 123, 0.12)' }
+                            ? { background: 'rgb(var(--success-rgb) / 0.12)' }
                             : showAsIncorrect
-                                ? { background: 'rgba(255, 180, 171, 0.10)' }
+                                ? { background: 'rgb(var(--error-rgb) / 0.10)' }
                                 : isSelected
-                                    ? { background: 'rgba(0, 247, 123, 0.10)' }
+                                    ? { background: 'rgb(var(--primary-rgb) / 0.10)' }
                                     : { background: 'var(--surface-container-highest)' };
 
                         return (
@@ -170,7 +170,7 @@ export default function QuizQuestion({
                                 onClick={() => !showFeedback && onSelectAnswer(option.id)}
                                 className={`w-full text-right p-4 rounded-xl transition-all flex items-center justify-between group ghost-border ${
                                     showAsCorrect
-                                        ? "shadow-[0_0_20px_rgba(0,247,123,0.08)]"
+                                        ? ""
                                         : !showFeedback
                                             ? "hover:shadow-[0_4px_16px_rgba(0,0,0,0.25)]"
                                             : ""
@@ -185,11 +185,11 @@ export default function QuizQuestion({
                                     <span
                                         className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-colors shrink-0 ${
                                             showAsCorrect
-                                                ? "bg-primary text-background-dark"
+                                                ? "bg-success text-on-primary"
                                                 : showAsIncorrect
                                                     ? "bg-error/20 text-error"
                                                     : isSelected
-                                                        ? "bg-primary text-background-dark"
+                                                        ? "bg-primary text-on-primary"
                                                         : "bg-surface-container-low text-on-surface-variant group-hover:bg-primary/20 group-hover:text-primary"
                                         }`}
                                     >
@@ -204,7 +204,7 @@ export default function QuizQuestion({
                                 {(showAsCorrect || (isSelected && !showFeedback)) && (
                                     <svg
                                         className={`w-5 h-5 shrink-0 ${
-                                            showAsCorrect ? "text-primary" : showAsIncorrect ? "text-error" : "text-primary"
+                                            showAsCorrect ? "text-success" : showAsIncorrect ? "text-error" : "text-primary"
                                         }`}
                                         fill="currentColor"
                                         viewBox="0 0 24 24"
@@ -221,7 +221,7 @@ export default function QuizQuestion({
             {/* Footer Controls */}
             <footer
                 className="glass mt-auto py-5 px-6"
-                style={{ borderTop: '1px solid rgba(59,75,60,0.15)' }}
+                style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.15)' }}
             >
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
                     <button
@@ -245,7 +245,7 @@ export default function QuizQuestion({
 
                     <button
                         onClick={onNextQuestion}
-                        className="flex items-center gap-2 px-7 py-2.5 rounded-xl gradient-cta text-background-dark font-bold hover:opacity-90 hover:scale-[1.02] transition-all shadow-[0_4px_20px_rgba(0,247,123,0.2)] text-sm"
+                        className="flex items-center gap-2 px-7 py-2.5 rounded-xl gradient-cta text-on-primary font-bold hover:opacity-90 hover:scale-[1.02] transition-all  text-sm"
                     >
                         <span>המשך לשאלה הבאה</span>
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
