@@ -8,7 +8,7 @@ import { useState } from "react";
 export default function Header() {
     const pathname = usePathname();
     const isCurrent = (href: string) =>
-        href.startsWith("/learn") ? pathname.startsWith("/learn") : pathname === href;
+        /^\/(learn|slides)/.test(href) ? pathname.startsWith(href.replace("/1", "")) : pathname === href;
     const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
@@ -30,10 +30,11 @@ export default function Header() {
                     </div>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden md:flex items-center gap-1">
+                    <nav className="hidden lg:flex items-center gap-1">
                         {[
                             { href: "/", label: "ראשי" },
                             { href: "/learn/1", label: "שיעורים" },
+                            { href: "/slides", label: "מצגות" },
                             { href: "/guides/data-types", label: "טיפוסי נתונים" },
                             { href: "/guides/exceptions", label: "עץ חריגות" },
                             { href: "/exam", label: "תרגול לפי נושא" },
@@ -59,7 +60,7 @@ export default function Header() {
                     <div className="flex items-center gap-2">
                         {/* Mobile hamburger */}
                         <button
-                            className="md:hidden p-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
+                            className="lg:hidden p-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
                             onClick={() => setMobileOpen(!mobileOpen)}
                             aria-label="תפריט"
                             aria-expanded={mobileOpen}
@@ -78,10 +79,11 @@ export default function Header() {
 
             {/* Mobile Nav Panel */}
             {mobileOpen && (
-                <div className="md:hidden glass-strong fixed top-[56px] inset-x-0 z-40 py-4 px-6 flex flex-col gap-2">
+                <div className="lg:hidden glass-strong fixed top-[56px] inset-x-0 z-40 py-4 px-6 flex flex-col gap-2">
                     {[
                         { href: "/", label: "ראשי" },
                         { href: "/learn/1", label: "שיעורים" },
+                        { href: "/slides", label: "מצגות" },
                         { href: "/guides/data-types", label: "טיפוסי נתונים" },
                         { href: "/guides/exceptions", label: "עץ חריגות" },
                         { href: "/exam", label: "תרגול לפי נושא" },

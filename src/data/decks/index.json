@@ -1,0 +1,304 @@
+[
+ {
+  "id": 1,
+  "scenes": [
+   {
+    "section": "1.1",
+    "title": "פייתון קורא שורה אחרי שורה"
+   },
+   {
+    "section": "1.2",
+    "title": "שם הוא תווית, לא קופסה"
+   },
+   {
+    "section": "1.3",
+    "title": "המרות: \"17\" הוא לא 17"
+   },
+   {
+    "section": "1.4",
+    "title": "שלושה סוגי חילוק"
+   },
+   {
+    "section": "1.4",
+    "title": "לפרק מספר לספרות"
+   },
+   {
+    "section": "1.5",
+    "title": "קלט ופלט"
+   },
+   {
+    "section": "1.6",
+    "title": "if, elif, else: רק אחד רץ"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "scenes": [
+   {
+    "section": "2.1",
+    "title": "מה קורה כשקוראים לפונקציה"
+   },
+   {
+    "section": "2.1",
+    "title": "print הוא לא return"
+   },
+   {
+    "section": "2.2",
+    "title": "ברירת מחדל שנוצרת פעם אחת"
+   },
+   {
+    "section": "2.3",
+    "title": "מקומי וגלובלי: אותו שם, שני משתנים"
+   },
+   {
+    "section": "2.3",
+    "title": "global: לשנות את המשתנה שבחוץ"
+   },
+   {
+    "section": "2.4",
+    "title": "while עם break ו־continue"
+   },
+   {
+    "section": "2.5",
+    "title": "for ו־range"
+   },
+   {
+    "section": "2.5",
+    "title": "לולאה בתוך לולאה"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "scenes": [
+   {
+    "section": "3.1",
+    "title": "אינדקסים, גם מהסוף"
+   },
+   {
+    "section": "3.2",
+    "title": "שני שמות, רשימה אחת"
+   },
+   {
+    "section": "3.2",
+    "title": "חיתוך יוצר רשימה חדשה"
+   },
+   {
+    "section": "3.3",
+    "title": "מתודות שמשנות את הרשימה במקום"
+   },
+   {
+    "section": "3.4",
+    "title": "רשימה של רשימות"
+   },
+   {
+    "section": "3.4",
+    "title": "טבלה עם שורות נפרדות"
+   },
+   {
+    "section": "3.5",
+    "title": "טאפל נעול, אבל לא מה שבתוכו"
+   },
+   {
+    "section": "3.6",
+    "title": "פריקה והחלפה בשורה אחת"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "scenes": [
+   {
+    "section": "4.1",
+    "title": "מחרוזת לא משתנה"
+   },
+   {
+    "section": "4.1",
+    "title": "חיתוך מחרוזת והיפוך"
+   },
+   {
+    "section": "4.3",
+    "title": "מתודה מחזירה, לא משנה"
+   },
+   {
+    "section": "4.4",
+    "title": "find ו־isdigit: לבדוק לפני שמשתמשים"
+   },
+   {
+    "section": "4.5",
+    "title": "split ו־join"
+   },
+   {
+    "section": "4.6",
+    "title": "f-string מחשבת ומשבצת"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "scenes": [
+   {
+    "section": "5.1",
+    "title": "מילון: מפתח מוביל לערך"
+   },
+   {
+    "section": "5.2",
+    "title": "לספור עם get"
+   },
+   {
+    "section": "5.2",
+    "title": "מעבר על מילון"
+   },
+   {
+    "section": "5.5",
+    "title": "update, pop ו־setdefault"
+   },
+   {
+    "section": "5.3",
+    "title": "קבוצה: בלי כפילויות ובלי סדר"
+   },
+   {
+    "section": "5.6",
+    "title": "איחוד, חיתוך והפרש"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "scenes": [
+   {
+    "section": "6.2",
+    "title": "לכתוב לקובץ: w מוחק, a מוסיף"
+   },
+   {
+    "section": "6.3",
+    "title": "with סוגר את הקובץ בשבילכם"
+   },
+   {
+    "section": "6.4",
+    "title": "try ו־except: לתפוס ולהמשיך"
+   },
+   {
+    "section": "6.5",
+    "title": "הסדר של else ו־finally"
+   },
+   {
+    "section": "6.6",
+    "title": "מי תופס: ה־except הראשון שמתאים"
+   },
+   {
+    "section": "6.6",
+    "title": "raise: לזרוק שגיאה בעצמכם"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "scenes": [
+   {
+    "section": "7.1",
+    "title": "מחלקה היא תבנית, אובייקט הוא מוצר"
+   },
+   {
+    "section": "7.2",
+    "title": "מה עושה __init__"
+   },
+   {
+    "section": "7.3",
+    "title": "self הוא מי שלפני הנקודה"
+   },
+   {
+    "section": "7.4",
+    "title": "שני קווים תחתונים: שם מוסווה"
+   },
+   {
+    "section": "7.5",
+    "title": "משתנה מחלקה מול משתנה מופע"
+   },
+   {
+    "section": "7.6",
+    "title": "__str__ ו־__repr__"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "scenes": [
+   {
+    "section": "8.1",
+    "title": "חיפוש מתודה: קודם אצלי, אחר כך אצל האב"
+   },
+   {
+    "section": "8.2",
+    "title": "super: להפעיל גם את האב"
+   },
+   {
+    "section": "8.2",
+    "title": "ומה אם שכחו super?"
+   },
+   {
+    "section": "8.3",
+    "title": "self נשאר האובייקט המקורי"
+   },
+   {
+    "section": "8.4",
+    "title": "פולימורפיזם: אותה קריאה, תוצאה אחרת"
+   },
+   {
+    "section": "8.5",
+    "title": "isinstance מול type"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "scenes": [
+   {
+    "section": "9.1",
+    "title": "מלולאה לשורה אחת"
+   },
+   {
+    "section": "9.2",
+    "title": "if בסוף מסנן, if בהתחלה בוחר"
+   },
+   {
+    "section": "9.3",
+    "title": "מילון וקבוצה באותו תחביר"
+   },
+   {
+    "section": "9.4",
+    "title": "שני for בשורה אחת"
+   },
+   {
+    "section": "9.5",
+    "title": "generator: ערך אחד בכל פעם"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "scenes": [
+   {
+    "section": "10.1",
+    "title": "lambda היא פונקציה קטנה בלי שם"
+   },
+   {
+    "section": "10.3",
+    "title": "map ו־filter"
+   },
+   {
+    "section": "10.4",
+    "title": "sorted עם key"
+   },
+   {
+    "section": "10.5",
+    "title": "closure: פונקציה שזוכרת"
+   },
+   {
+    "section": "10.5",
+    "title": "המלכודת: lambda בתוך לולאה"
+   }
+  ]
+ }
+]

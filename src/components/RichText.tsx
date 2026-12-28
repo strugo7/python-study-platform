@@ -5,8 +5,8 @@ import { fixCodeDirection, renderNewlines } from "@/utils/bidi";
 const MARKS = /(`[^`\n]+`|\*\*[^*\n]*[\u0590-\u05FF][^*\n]*\*\*)/;
 
 /** Question and explanation text: newlines, `code`, **bold** and code direction inside Hebrew. */
-export default function RichText({ children }: { children: string }) {
-    return renderNewlines(children).split(MARKS).map((part, i) => {
+export default function RichText({ children, raw = false }: { children: string; /** Keep a written \n as it is. */ raw?: boolean }) {
+    return (raw ? children : renderNewlines(children)).split(MARKS).map((part, i) => {
         if (i % 2 === 0) return <Fragment key={i}>{fixCodeDirection(part)}</Fragment>;
         if (part.startsWith("`")) {
             return (

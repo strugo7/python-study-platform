@@ -28,6 +28,12 @@ export default function Dashboard() {
                 להתחיל במודול 1
               </Link>
               <Link
+                href="/slides"
+                className="px-5 py-3.5 rounded-lg bg-surface-container-high text-on-surface text-lg hover:bg-surface-container-highest transition-colors"
+              >
+                למצגות האינטרקטיביות
+              </Link>
+              <Link
                 href="/exam"
                 className="px-5 py-3.5 rounded-lg text-on-surface text-lg hover:bg-surface-container-high transition-colors"
               >

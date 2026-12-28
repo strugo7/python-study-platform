@@ -6,6 +6,8 @@ import Header from "@/components/Header";
 import ButtonLink, { buttonStyles } from "@/components/ButtonLink";
 import Simulator from "@/components/memory/Simulator";
 import type { Module } from "@/data/curriculum.types";
+import RichText from "@/components/RichText";
+import decks from "@/data/decks/index.json";
 import { getModuleByStringId, getNextModule, getPreviousModule } from "@/data/curriculumLoader";
 import { isolateHebrewInPre } from "@/utils/bidi";
 
@@ -37,6 +39,10 @@ function Lesson({ lesson }: { lesson: Module }) {
     const [index, setIndex] = useState(0);
     const part = parts[index];
     const section = sections[index];
+
+    const topics = (decks.find((d) => d.id === lesson.id)?.scenes ?? [])
+        .map((scene, i) => ({ ...scene, number: i + 1 }));
+    const partTopics = topics.filter((t) => t.section === part.id);
 
     const open = (next: number) => {
         setIndex(next);
@@ -81,8 +87,13 @@ function Lesson({ lesson }: { lesson: Module }) {
                             </li>
                         ))}
                     </ol>
+                    {topics.length > 0 && (
+                        <Link href={`/slides/${lesson.id}`} className="mt-4 flex items-center min-h-12 px-4 rounded-lg text-primary hover:bg-surface-container-high transition-colors">
+                            למצגת של המודול
+                        </Link>
+                    )}
                     {questionCount > 0 && (
-                        <Link href={`/exam?module=${lesson.id}`} className="hidden lg:block mt-4 px-4 py-3 rounded-lg text-primary hover:bg-surface-container-high transition-colors">
+                        <Link href={`/exam?module=${lesson.id}`} className="hidden lg:block px-4 py-3 rounded-lg text-primary hover:bg-surface-container-high transition-colors">
                             לתרגול, {questionCount} שאלות
                         </Link>
                     )}
@@ -108,6 +119,20 @@ function Lesson({ lesson }: { lesson: Module }) {
                             className="theory-html text-lg"
                             dangerouslySetInnerHTML={{ __html: isolateHebrewInPre(section.content_html) }}
                         />
+                    )}
+                    {partTopics.length > 0 && (
+                        <section className="mt-10 p-5 sm:p-6 rounded-xl bg-[var(--surface-container)]">
+                            <h3 className="font-bold text-lg text-on-surface">לראות את זה קורה בזיכרון</h3>
+                            <ul className="mt-2">
+                                {partTopics.map((topic) => (
+                                    <li key={topic.number}>
+                                        <Link href={`/slides/${lesson.id}?topic=${topic.number}`} className="flex items-center min-h-12 px-3 -mx-3 rounded-lg text-lg text-primary hover:bg-surface-container-highest transition-colors">
+                                            <span><RichText raw>{topic.title}</RichText></span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
                     )}
                     {part.id === "sim" && (
                         <>

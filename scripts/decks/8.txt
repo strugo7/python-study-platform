@@ -1,0 +1,124 @@
+# 8.1 | חיפוש מתודה: קודם אצלי, אחר כך אצל האב
+idea: מחלקה יורשת מקבלת את כל המתודות של האב, ויכולה לדרוס אותן.
+---
+class Animal:
+    def __init__(self, name):
+        self.name = name  #: `__init__` של Animal רצה, והאובייקט הוא {type(self).__name__}.
+
+    def speak(self):
+        return "..."  #: ל־Cat אין speak, ולכן רצה זו של Animal.
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof"  #: ל־Dog יש speak משלה, והיא נמצאה ראשונה.
+
+class Cat(Animal):
+    pass
+
+d = Dog("Rex")  #: ל־Dog אין `__init__`, ולכן פייתון עולה לאב. #= d הוא Dog, עם name.
+c = Cat("Mitzi")  #: אותו דבר עם Cat. #= c הוא Cat.
+print(d.speak())  #: מחפשים speak, קודם ב־Dog. #= נמצאה ב־Dog.
+#? ומה עם החתול? | Woof | *... | שגיאה
+print(c.speak())  #: מחפשים ב־Cat, אין, ועולים ל־Animal. #= נמצאה ב־Animal.
+---
+rule: פייתון עולה מהמחלקה של האובייקט אל האב, ועוצר במקום הראשון שמצא.
+====
+# 8.2 | super: להפעיל גם את האב
+idea: אם דורסים את `__init__`, זו של האב לא תרוץ לבד. קוראים לה עם super.
+---
+class Person:
+    def __init__(self, name):
+        self.name = name  #: `__init__` של Person מילאה את name באותו אובייקט.
+
+class Student(Person):
+    def __init__(self, name, year):
+        super().__init__(name)  #: עולים אל `__init__` של האב. שני החלונות פתוחים, ו־self הוא אותו self. #= האב סיים. name כבר באובייקט.
+        self.year = year  #: עכשיו מוסיפים את מה שמיוחד ל־Student.
+
+s = Student("dana", 2)  #: `__init__` של Student מתחילה. #= האובייקט מלא: name מהאב, year מהבן.
+print(s.name, s.year)  #: שתי התכונות נמצאות באותו אובייקט.
+---
+rule: ב־`__init__` של הבן, השורה הראשונה היא בדרך כלל `super().__init__(...)`.
+====
+# 8.2 | ומה אם שכחו super?
+idea: דריסה מחליפה את המתודה של האב. אף אחד לא מפעיל אותה במקומכם.
+---
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, year):
+        self.year = year  #: נכתב רק year. name היה פרמטר, ואף אחד לא שמר אותו.
+
+s = Student("dana", 2)  #: `__init__` של Student רצה. #= באובייקט חסר name.
+print(s.year)  #: year קיים.
+#? מה יקרה? | dana | None | *AttributeError
+print(s.name)  #: `__init__` של Person לא רצה, ולכן name לא נוצר.
+---
+rule: דרסתם את `__init__` בלי super? התכונות של האב לא קיימות.
+====
+# 8.3 | self נשאר האובייקט המקורי
+idea: גם כשרץ קוד של האב, self הוא עדיין האובייקט של הבן.
+---
+class A:
+    def show(self):
+        return self.name()  #: מחפשים name, ומתחילים מ־{type(self).__name__}, כי זה הטיפוס של self. #= חזרה מהמתודה name.
+
+    def name(self):
+        return "A"
+
+class B(A):
+    def name(self):
+        return "B"  #: נמצאה הגרסה של B.
+
+b = B()  #: b הוא אובייקט של B.
+#? show כתובה ב־A. מה יודפס? | A | *B | שגיאה
+print(b.show())  #: ל־B אין show, ולכן רצה זו של A. #= show של A קראה ל־name של B.
+---
+rule: החיפוש מתחיל תמיד מהטיפוס של self, לא מהמקום שבו הקוד כתוב.
+====
+# 8.4 | פולימורפיזם: אותה קריאה, תוצאה אחרת
+idea: הלולאה לא יודעת איזו צורה קיבלה. כל אובייקט מביא את area שלו.
+---
+class Square:
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2  #: זו area של Square: {self.side} בריבוע.
+
+class Rect:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h  #: וזו area של Rect: {self.w} כפול {self.h}.
+
+shapes = [Square(3), Rect(2, 5)]  #: רשימה עם שני אובייקטים מטיפוסים שונים.
+total = 0
+for s in shapes:  #: עכשיו s הוא {type(s).__name__}. || נגמרו הצורות.
+    total += s.area()  #: אותה שורה, ופייתון בוחר את area לפי הטיפוס של s. #= הסכום הוא {total}.
+#? מה יודפס? | 9 | *19 | 10
+print(total)  #: 9 ועוד 10. לא היה צורך באף if על הטיפוס.
+---
+rule: מספיק שלכל אובייקט תהיה מתודה באותו שם. הם לא חייבים אב משותף.
+====
+# 8.5 | isinstance מול type
+idea: isinstance מתחשב בירושה. type בודק את הטיפוס המדויק.
+---
+class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+d = Dog()  #: d הוא אובייקט של Dog, ש־Animal היא האב שלה.
+print(isinstance(d, Dog))  #: כן, d הוא Dog.
+print(isinstance(d, Animal))  #: כן. כל Dog הוא גם Animal.
+#? ועם type? | True | *False | שגיאה
+print(type(d) == Animal)  #: type מחזיר בדיוק Dog, וזה לא שווה ל־Animal.
+print(isinstance(True, int))  #: הפתעה מוכרת: bool יורשת מ־int.
+---
+rule: כדי לבדוק טיפוס משתמשים כמעט תמיד ב־isinstance.

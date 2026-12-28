@@ -4,12 +4,14 @@ interface CodeLinesProps {
     code: string;
     /** 1-based line to highlight. */
     currentLine?: number;
+    /** The current line is where the program failed. */
+    isError?: boolean;
     className?: string;
     /** Just the code on the page: no box and no line numbers. */
     bare?: boolean;
 }
 
-export default function CodeLines({ code, currentLine, className = "text-[15px] sm:text-base leading-8", bare = false }: CodeLinesProps) {
+export default function CodeLines({ code, currentLine, isError = false, className = "text-[15px] sm:text-base leading-8", bare = false }: CodeLinesProps) {
     return (
         <pre dir="ltr" className={`overflow-x-auto font-mono text-on-surface ${bare ? "" : "rounded-xl py-5 bg-surface-container-lowest"} ${className}`}>
             <code className="block w-max min-w-full">
@@ -19,10 +21,10 @@ export default function CodeLines({ code, currentLine, className = "text-[15px] 
                         <span
                             key={i}
                             aria-current={isCurrent ? "step" : undefined}
-                            className={`flex ${bare ? "" : "px-5 sm:px-6"} ${isCurrent ? "bg-primary/20" : ""}`}
+                            className={`flex ${bare ? "" : "px-5 sm:px-6"} ${isCurrent ? (isError ? "bg-error/25" : "bg-primary/20") : ""}`}
                         >
                             {!bare && (
-                                <span aria-hidden="true" className={`w-9 shrink-0 select-none ${isCurrent ? "text-primary" : "text-on-surface-variant/70"}`}>
+                                <span aria-hidden="true" className={`w-9 shrink-0 select-none ${isCurrent ? (isError ? "text-error" : "text-primary") : "text-on-surface-variant/70"}`}>
                                     {i + 1}
                                 </span>
                             )}
