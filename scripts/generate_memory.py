@@ -16,8 +16,6 @@ SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent / "src" / "data"
 # Code that waits for input, touches files or imports modules is not run.
 UNSAFE = re.compile(r"\b(input|open|import|eval|exec)\b")
-# The picture would contradict the answer marked in the data; the marked answers need a decision first.
-DISPUTED = {"timed:12", "bank:7", "exam4:14", "exam7:3"}
 HIDDEN = (types.FunctionType, type, types.ModuleType, map, filter, zip, types.GeneratorType)
 CONTAINERS = (list, tuple, dict, set, frozenset)
 
@@ -63,8 +61,9 @@ def snapshot(code):
     for name, value in env.items():
         if name.startswith("__") or isinstance(value, HIDDEN):
             continue
-        # Python caches small ints and strings; showing that as sharing would mislead.
-        shared = isinstance(value, CONTAINERS) or is_instance(value)
+        # Python caches small ints and strings; showing that as sharing would mislead,
+        # unless identity is what the question asks about.
+        shared = isinstance(value, CONTAINERS) or is_instance(value) or " is " in code
         key = id(value) if shared else name
         groups.setdefault(key, (value, []))[1].append(name)
 
@@ -107,7 +106,7 @@ def main():
     states = {}
     for question in questions:
         code = question.get("code")
-        if not code or UNSAFE.search(code) or question["id"] in DISPUTED:
+        if not code or UNSAFE.search(code):
             continue
         try:
             signal.setitimer(signal.ITIMER_REAL, 1)  # some questions loop forever on purpose

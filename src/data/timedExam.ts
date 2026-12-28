@@ -210,8 +210,8 @@ print(len(s), s.pop())`,
 result = list(filter(lambda x: x > 2, map(lambda x: x ** 2, nums)))
 print(result)`,
         options: ["[9, 16, 25]", "[4, 9, 16, 25]", "[1, 4, 9, 16, 25]", "[3, 4, 5]"],
-        correct: 0,
-        explanation: "map מעלה בריבוע: [1,4,9,16,25]. filter משאיר רק >2: [9,16,25] (4 לא עובר כי 4>2 אבל סינון על התוצאה)."
+        correct: 1,
+        explanation: "map רץ קודם ומעלה בריבוע: [1, 4, 9, 16, 25]. filter בודק את התוצאות ולא את המספרים המקוריים, ולכן רק 1 נופל. 4 נשאר כי 4 > 2."
     },
     {
         id: 13,

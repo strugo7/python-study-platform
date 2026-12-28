@@ -177,8 +177,8 @@ while count > 0:
             "10 8 6 4 2 0",
             "10 8 6 (לולאה אינסופית)"
         ],
-        correctAnswer: 3,
-        explanation: "count יורד ב-2 בכל פעם: 10→8→6→4→2→0. count==5 לעולם לא מתקיים כי מדלגים עליו."
+        correctAnswer: 0,
+        explanation: "count יורד ב-2 בכל פעם: 10, 8, 6, 4, 2. הוא מדלג על 5, ולכן ה-break לא מופעל אף פעם. כש-count מגיע ל-0 התנאי count > 0 לא מתקיים והלולאה נגמרת, לפני ש-0 מודפס."
     },
     // === TRAP 5: Slicing vs Indexing ===
     {
