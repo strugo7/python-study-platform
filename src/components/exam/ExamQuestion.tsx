@@ -2,6 +2,7 @@ import CodeLines from "@/components/CodeLines";
 import RichText from "@/components/RichText";
 import MemoryDiagram from "@/components/memory/MemoryDiagram";
 import { renderNewlines } from "@/utils/bidi";
+import { breakLongLines } from "@/utils/breakLongLines";
 import Bubble from "./Bubble";
 import { memoryFor, optionLabel, type ExamItem } from "./types";
 
@@ -16,6 +17,9 @@ interface ExamQuestionProps {
     onCheck?: () => void;
 }
 
+/** Characters of code that fit on a phone. */
+const PHONE_WIDTH = 38;
+
 /** Theory questions carry a placeholder comment instead of code. */
 const COMMENTS_ONLY = /^(\s*#.*\n?)*$/;
 
@@ -24,7 +28,10 @@ export default function ExamQuestion({ item, number, selected, revealed, onSelec
     const memory = revealed ? memoryFor(item.key) : undefined;
     // Long lines get the whole width, with the answers below.
     const code = item.code && !COMMENTS_ONLY.test(item.code) ? item.code : undefined;
-    const isWide = code !== undefined && code.split("\n").some((line) => line.length > 42);
+    const isWide = code !== undefined && code.split("\n").some((line) => line.length > 38);
+    // Answers that name lines by number need the original lines.
+    const namesLines = /שור(ה|ות) \d/.test([item.question, item.explanation, ...item.options].join(" "));
+    const phoneCode = code && !namesLines ? breakLongLines(code, PHONE_WIDTH) : code;
     const titleId = `title-${number}`;
 
     return (
@@ -35,14 +42,19 @@ export default function ExamQuestion({ item, number, selected, revealed, onSelec
         >
             <span className="font-display text-4xl md:text-5xl font-light leading-none tabular-nums">{number}</span>
 
-            <div className={`min-w-0 max-md:contents ${isWide ? "md:col-span-2" : ""}`}>
+            <div className={`min-w-0 max-md:contents md:col-span-2 ${isWide ? "" : "xl:col-span-1"}`}>
                 <h2 id={titleId} className={`min-w-0 font-bold leading-snug ${item.question.length <= 40 ? "text-2xl" : "text-xl"}`}>
                     <RichText>{item.question}</RichText>
                 </h2>
-                {code && <CodeLines code={code} bare className="max-md:col-span-full md:mt-4 text-sm md:text-[15px] leading-7" />}
+                {code && (
+                    <>
+                        <CodeLines code={phoneCode!} bare className="md:hidden col-span-full text-sm leading-7" />
+                        <CodeLines code={code} bare className="max-md:hidden mt-4 text-[15px] leading-7" />
+                    </>
+                )}
             </div>
 
-            <div className={`min-w-0 max-md:col-span-full ${isWide ? "md:col-start-2 md:col-span-2" : ""}`}>
+            <div className={`min-w-0 max-md:col-span-full md:col-start-2 md:col-span-2 ${isWide ? "" : "xl:col-start-3 xl:col-span-1"}`}>
                 <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-1">
                     {item.options.map((text, i) => {
                         const isCode = !/[\u0590-\u05FF]/.test(text);
