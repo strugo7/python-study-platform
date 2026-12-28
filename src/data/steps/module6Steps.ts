@@ -14,7 +14,7 @@ export const module6Steps: SimStepState[] = [
     },
     // --- Simulated call ---
     {
-        lineNumber: 33,
+        lineNumber: 39,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', isNew: true, scope: 'local' },
         ],
@@ -23,7 +23,7 @@ export const module6Steps: SimStepState[] = [
         callStack: ['global', 'process_student_file()'],
     },
     {
-        lineNumber: 5,
+        lineNumber: 6,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[0]', type: 'dict', address: '0x4F01', isNew: true, scope: 'local', pointsTo: '0xA500' },
@@ -36,7 +36,7 @@ export const module6Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 7,
+        lineNumber: 8,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[0]', type: 'dict', address: '0x4F01', scope: 'local', pointsTo: '0xA500' },
@@ -49,7 +49,7 @@ export const module6Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 8,
+        lineNumber: 9,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[0]', type: 'dict', address: '0x4F01', scope: 'local', pointsTo: '0xA500' },
@@ -64,7 +64,7 @@ export const module6Steps: SimStepState[] = [
     },
     // --- Reading line 1: "דני:85,90,78" ---
     {
-        lineNumber: 9,
+        lineNumber: 10,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[0]', type: 'dict', address: '0x4F01', scope: 'local', pointsTo: '0xA500' },
@@ -78,7 +78,7 @@ export const module6Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 11,
+        lineNumber: 12,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[0]', type: 'dict', address: '0x4F01', scope: 'local', pointsTo: '0xA500' },
@@ -93,7 +93,7 @@ export const module6Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 16,
+        lineNumber: 19,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[1]', type: 'dict', address: '0x4F01', changed: true, scope: 'local', pointsTo: '0xA500' },
@@ -108,7 +108,7 @@ export const module6Steps: SimStepState[] = [
     },
     // --- Reading line 2: "רונית:92,88,95" ---
     {
-        lineNumber: 9,
+        lineNumber: 10,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[2]', type: 'dict', address: '0x4F01', changed: true, scope: 'local', pointsTo: '0xA500' },
@@ -124,7 +124,7 @@ export const module6Steps: SimStepState[] = [
     },
     // --- Reading line 3: "יוסי:70,75,80" ---
     {
-        lineNumber: 9,
+        lineNumber: 10,
         variables: [
             { name: 'filename', value: 'students.txt', type: 'str', address: '0x4F00', scope: 'local' },
             { name: 'students', value: 'dict[3]', type: 'dict', address: '0x4F01', changed: true, scope: 'local', pointsTo: '0xA500' },
@@ -140,7 +140,7 @@ export const module6Steps: SimStepState[] = [
     },
     // --- Computing averages ---
     {
-        lineNumber: 20,
+        lineNumber: 24,
         variables: [
             { name: 'students', value: 'dict[3]', type: 'dict', address: '0x4F01', scope: 'local', pointsTo: '0xA500' },
             { name: 'averages', value: 'dict[0]', type: 'dict', address: '0x4F06', isNew: true, scope: 'local', pointsTo: '0xA600' },
@@ -154,7 +154,7 @@ export const module6Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 23,
+        lineNumber: 26,
         variables: [
             { name: 'students', value: 'dict[3]', type: 'dict', address: '0x4F01', scope: 'local', pointsTo: '0xA500' },
             { name: 'averages', value: 'dict[3]', type: 'dict', address: '0x4F06', changed: true, scope: 'local', pointsTo: '0xA600' },
@@ -168,7 +168,7 @@ export const module6Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 25,
+        lineNumber: 29,
         variables: [
             { name: 'averages', value: 'dict[3]', type: 'dict', address: '0x4F06', scope: 'local', pointsTo: '0xA600' },
         ],

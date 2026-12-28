@@ -21,7 +21,7 @@ export const module4Steps: SimStepState[] = [
         description: 'יוצרים משתנה path עם נתיב הקובץ',
     },
     {
-        lineNumber: 3,
+        lineNumber: 4,
         variables: [
             { name: 'path', value: 'user/downloads/data.csv', type: 'str', address: '0x4F00' },
             { name: 'filename', value: 'data.csv', type: 'str', address: '0x4F01', isNew: true },
@@ -30,7 +30,7 @@ export const module4Steps: SimStepState[] = [
         description: "split('/') מפצל את המחרוזת לרשימה ['user','downloads','data.csv'], ו-[-1] לוקח את האחרון",
     },
     {
-        lineNumber: 5,
+        lineNumber: 7,
         variables: [
             { name: 'path', value: 'user/downloads/data.csv', type: 'str', address: '0x4F00' },
             { name: 'filename', value: 'data.csv', type: 'str', address: '0x4F01' },
@@ -39,7 +39,7 @@ export const module4Steps: SimStepState[] = [
         description: "בודק: 'data.csv'.endswith('.csv') → אמת! הקובץ מסתיים ב-.csv",
     },
     {
-        lineNumber: 6,
+        lineNumber: 8,
         variables: [
             { name: 'path', value: 'user/downloads/data.csv', type: 'str', address: '0x4F00' },
             { name: 'filename', value: 'data.csv', type: 'str', address: '0x4F01' },
@@ -49,7 +49,7 @@ export const module4Steps: SimStepState[] = [
         description: "התנאי אמת — type מקבל 'Table Data'",
     },
     {
-        lineNumber: 10,
+        lineNumber: 12,
         variables: [
             { name: 'path', value: 'user/downloads/data.csv', type: 'str', address: '0x4F00' },
             { name: 'filename', value: 'data.csv', type: 'str', address: '0x4F01' },
@@ -59,7 +59,7 @@ export const module4Steps: SimStepState[] = [
         description: 'מדפיס את שם הקובץ שחולץ מהנתיב',
     },
     {
-        lineNumber: 11,
+        lineNumber: 13,
         variables: [
             { name: 'path', value: 'user/downloads/data.csv', type: 'str', address: '0x4F00' },
             { name: 'filename', value: 'data.csv', type: 'str', address: '0x4F01' },

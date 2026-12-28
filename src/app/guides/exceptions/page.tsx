@@ -1,16 +1,15 @@
 "use client";
 
-import Header from "@/components/Header";
-import Link from "next/link";
 import { useState } from "react";
-import { ChevronLeft, ChevronsUpDown, ChevronsDownUp, TriangleAlert, ListTree, ListOrdered, ShieldAlert, Lightbulb, X, Check } from "lucide-react";
+import { Check, X } from "lucide-react";
+import Header from "@/components/Header";
+import CodeLines from "@/components/CodeLines";
 
 // Exception node interface
 interface ExceptionNode {
     name: string;
     description: string;
     children: ExceptionNode[];
-    highlight?: boolean;
     common?: boolean;
 }
 
@@ -37,7 +36,6 @@ const exceptionTree: ExceptionNode = {
         {
             name: "Exception",
             description: "הבסיס לכל החריגות הרגילות",
-            highlight: true,
             children: [
                 {
                     name: "StopIteration",
@@ -135,59 +133,6 @@ const exceptionTree: ExceptionNode = {
     ]
 };
 
-interface TreeNodeProps {
-    node: ExceptionNode;
-    depth?: number;
-    expanded: Set<string>;
-    toggleExpand: (name: string) => void;
-}
-
-function TreeNode({ node, depth = 0, expanded, toggleExpand }: TreeNodeProps) {
-    const hasChildren = node.children && node.children.length > 0;
-    const isExpanded = expanded.has(node.name);
-
-    return (
-        <div className="select-none">
-            <div
-                className={`flex items-center gap-2 p-2.5 rounded-xl cursor-pointer transition-all ${node.highlight ? '' : 'hover:bg-surface-container-highest'
-                    }`}
-                style={{
-                    marginRight: `${depth * 24}px`,
-                    background: node.highlight ? 'rgb(var(--primary-rgb) / 0.1)' : undefined,
-                    border: node.highlight ? '1px solid rgb(var(--primary-rgb) / 0.2)' : '1px solid transparent',
-                }}
-                onClick={() => hasChildren && toggleExpand(node.name)}
-            >
-                {hasChildren ? (
-                    <span className={`text-primary transition-transform ${isExpanded ? '-rotate-90' : ''}`}>
-                        <ChevronLeft aria-hidden="true" className="w-4 h-4 shrink-0" />
-                    </span>
-                ) : (
-                    <span className="w-4"></span>
-                )}
-                <code className={`font-bold text-sm md:text-base ${node.common ? 'text-warning' : node.highlight ? 'text-primary' : 'text-on-surface'}`}>
-                    {node.name}
-                </code>
-                {node.common && <span className="text-xs text-warning px-1.5 md:px-2 py-0.5 rounded" style={{ background: 'rgb(var(--warning-rgb) / 0.12)' }}>נפוץ</span>}
-                <span className="text-on-surface-variant text-xs md:text-sm mr-2 hidden md:inline">- {node.description}</span>
-            </div>
-            {hasChildren && isExpanded && (
-                <div className="mr-4" style={{ borderRight: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
-                    {node.children.map((child) => (
-                        <TreeNode
-                            key={child.name}
-                            node={child}
-                            depth={depth + 1}
-                            expanded={expanded}
-                            toggleExpand={toggleExpand}
-                        />
-                    ))}
-                </div>
-            )}
-        </div>
-    );
-}
-
 const commonExamples = [
     {
         exception: "ZeroDivisionError",
@@ -231,160 +176,120 @@ const commonExamples = [
     }
 ];
 
-const tryExceptOrder = `# סדר ה-except חשוב!
-# תמיד שים את החריגות הספציפיות קודם
+const orderExamples = [
+    {
+        title: "הכללית קודם",
+        code: `try:\n    x = 1 / 0\nexcept ArithmeticError:\n    print("שגיאת חישוב")\nexcept ZeroDivisionError:\n    print("חלוקה באפס")`,
+        output: "שגיאת חישוב",
+        text: "ZeroDivisionError יורשת מ־ArithmeticError, ולכן ה־except הראשון תופס אותה. השני לא ירוץ אף פעם.",
+    },
+    {
+        title: "הספציפית קודם",
+        code: `try:\n    x = 1 / 0\nexcept ZeroDivisionError:\n    print("חלוקה באפס")\nexcept ArithmeticError:\n    print("שגיאת חישוב")`,
+        output: "חלוקה באפס",
+        text: "קודם בודקים את המקרה המדויק, ורק אחריו את המשפחה הרחבה. זה הסדר הנכון.",
+    },
+];
 
-try:
-    x = 1 / 0
-except ArithmeticError:  # יתפוס ראשון!
-    print("שגיאת חישוב")
-except ZeroDivisionError:  # לעולם לא יגיע לכאן
-    print("חלוקה באפס")
+/** From BaseException down to the given exception. */
+function pathTo(name: string, node = exceptionTree): ExceptionNode[] {
+    if (node.name === name) return [node];
+    for (const child of node.children) {
+        const path = pathTo(name, child);
+        if (path.length > 0) return [node, ...path];
+    }
+    return [];
+}
 
-# הסדר הנכון:
-try:
-    x = 1 / 0  
-except ZeroDivisionError:  # ספציפי קודם
-    print("חלוקה באפס")
-except ArithmeticError:  # כללי אחר כך
-    print("שגיאת חישוב אחרת")`;
+function Tree({ node, path, onSelect }: { node: ExceptionNode; path: string[]; onSelect: (name: string) => void }) {
+    const isSelected = path.at(-1) === node.name;
+    const isAncestor = !isSelected && path.includes(node.name);
+    return (
+        <li>
+            <button
+                type="button"
+                onClick={() => onSelect(node.name)}
+                aria-pressed={isSelected}
+                className={`min-h-9 px-3 py-1 rounded-md font-mono text-[15px] text-left transition-colors ${
+                    isSelected ? "bg-primary text-on-primary font-medium" : isAncestor ? "bg-primary/20 text-on-surface" : "text-on-surface hover:bg-surface-container-highest"
+                }`}
+            >
+                {node.name}
+                {node.common && <span className={`ms-3 font-sans text-sm ${isSelected ? "" : "text-primary"}`}>נפוצה</span>}
+            </button>
+            {node.children.length > 0 && (
+                <ul className="ms-4 ps-3 border-s border-outline-variant">
+                    {node.children.map((child) => <Tree key={child.name} node={child} path={path} onSelect={onSelect} />)}
+                </ul>
+            )}
+        </li>
+    );
+}
 
 export default function ExceptionsGuide() {
-    const [expanded, setExpanded] = useState<Set<string>>(new Set(["BaseException", "Exception"]));
-
-    const toggleExpand = (name: string) => {
-        setExpanded(prev => {
-            const next = new Set(prev);
-            if (next.has(name)) {
-                next.delete(name);
-            } else {
-                next.add(name);
-            }
-            return next;
-        });
-    };
-
-    const expandAll = () => {
-        const allNames = new Set<string>();
-        const traverse = (node: typeof exceptionTree) => {
-            allNames.add(node.name);
-            node.children.forEach(traverse);
-        };
-        traverse(exceptionTree);
-        setExpanded(allNames);
-    };
-
-    const collapseAll = () => {
-        setExpanded(new Set(["BaseException"]));
-    };
+    const [selected, setSelected] = useState("ZeroDivisionError");
+    const path = pathTo(selected);
+    const catchers = [...path].reverse();
 
     return (
         <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-1 p-4 md:p-8 overflow-auto">
-                <div className="max-w-5xl mx-auto">
-                    {/* Header */}
-                    <div className="text-center mb-8 md:mb-12">
-                        <h1 className="font-display text-2xl md:text-4xl font-black mb-3 text-on-surface">עץ החריגות בפייתון</h1>
-                        <p className="text-on-surface-variant text-sm md:text-lg">היררכיית החריגות וסדר התפיסה</p>
+            <main className="flex-1 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 lg:pt-14 pb-16">
+                <h1 className="font-display text-5xl lg:text-7xl font-black leading-none text-on-surface">עץ החריגות</h1>
+                <p className="mt-4 text-lg text-on-surface-variant max-w-[60ch]">except תופס את החריגה שכתבתם ואת כל מי שיורש ממנה. בוחרים חריגה בעץ ורואים מי יתפוס אותה.</p>
+
+                <div className="mt-10 grid lg:grid-cols-2 items-start gap-2 lg:gap-14">
+                    <div className="order-last lg:order-none min-w-0 p-5 sm:p-6 rounded-xl bg-[var(--surface-container)] overflow-x-auto">
+                        <ul dir="ltr"><Tree node={exceptionTree} path={path.map((n) => n.name)} onSelect={setSelected} /></ul>
                     </div>
-
-                    {/* Controls */}
-                    <div className="flex gap-3 mb-6">
-                        <button
-                            onClick={expandAll}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-primary hover:opacity-90 transition-all"
-                            style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}
-                        >
-                            <ChevronsUpDown aria-hidden="true" className="w-4 h-4 shrink-0" />
-                            פתח הכל
-                        </button>
-                        <button
-                            onClick={collapseAll}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all"
-                            style={{ background: 'var(--surface-container-highest)' }}
-                        >
-                            <ChevronsDownUp aria-hidden="true" className="w-4 h-4 shrink-0" />
-                            סגור הכל
-                        </button>
-                    </div>
-
-                    {/* Important Note */}
-                    <div className="rounded-2xl p-5 mb-7" style={{ background: 'rgb(var(--warning-rgb) / 0.08)', border: '1px solid rgb(var(--warning-rgb) / 0.2)' }}>
-                        <p className="flex items-center gap-2 text-warning font-bold mb-1"><TriangleAlert aria-hidden="true" className="w-4 h-4 shrink-0" /> חשוב למבחן!</p>
-                        <p className="text-on-surface-variant text-sm">
-                            בבלוקי try-except, צריך לתפוס את החריגות הספציפיות <strong className="text-on-surface">לפני</strong> הכלליות.
-                            ZeroDivisionError יורש מ-ArithmeticError, לכן אם ArithmeticError מופיע ראשון - הוא יתפוס גם ZeroDivisionError!
-                        </p>
-                    </div>
-
-                    {/* Tree Section */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 flex items-center gap-2 text-on-surface">
-                            <ListTree aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> מבנה ההיררכיה
-                        </h2>
-                        <div className="rounded-2xl p-4 md:p-5 overflow-x-auto" style={{ background: 'var(--surface-container)' }}>
-                            <TreeNode
-                                node={exceptionTree}
-                                expanded={expanded}
-                                toggleExpand={toggleExpand}
-                            />
-                        </div>
-                        <p className="text-xs text-on-surface-variant mt-3">
-                            <Lightbulb aria-hidden="true" className="w-3.5 h-3.5 inline-block align-[-2px] text-primary" /> לחץ על חץ כדי לפתוח/לסגור. חריגות <span className="text-warning">בכתום</span> הן הנפוצות ביותר.
-                        </p>
-                    </section>
-
-                    {/* Order Example */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 flex items-center gap-2 text-on-surface">
-                            <ListOrdered aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> סדר תפיסת חריגות
-                        </h2>
-                        <div className="rounded-2xl overflow-hidden relative" style={{ background: 'var(--surface-container-lowest)' }}>
-                            <div className="absolute top-0 left-0 w-0.5 h-full gradient-cta" />
-                            <pre className="p-5 md:p-7 text-xs md:text-sm overflow-x-auto text-left text-on-surface" dir="ltr">
-                                <code>{tryExceptOrder}</code>
-                            </pre>
-                        </div>
-                    </section>
-
-                    {/* Common Examples */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <ShieldAlert aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> חריגות נפוצות ואיך לטפל בהן
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            {commonExamples.map((ex) => (
-                                <div
-                                    key={ex.exception}
-                                    className="rounded-2xl overflow-hidden"
-                                    style={{ background: 'var(--surface-container)' }}
-                                >
-                                    <div className="p-3.5" style={{ background: 'rgb(var(--error-rgb) / 0.08)', borderBottom: '1px solid rgb(var(--outline-rgb) / 0.2)' }}>
-                                        <code className="text-error font-bold">{ex.exception}</code>
-                                    </div>
-                                    <div className="p-5">
-                                        <p className="flex items-center gap-1.5 text-xs text-on-surface-variant mb-2"><X aria-hidden="true" className="w-3.5 h-3.5 text-error" /> גורם לשגיאה:</p>
-                                        <pre className="p-3 rounded-xl text-xs mb-4 overflow-x-auto text-left text-on-surface" dir="ltr" style={{ background: 'var(--surface-container-lowest)' }}>
-                                            <code>{ex.code}</code>
-                                        </pre>
-                                        <p className="flex items-center gap-1.5 text-xs text-on-surface-variant mb-2"><Check aria-hidden="true" className="w-3.5 h-3.5 text-success" /> פתרון:</p>
-                                        <pre className="p-3 rounded-xl text-xs overflow-x-auto text-left" dir="ltr" style={{ background: 'rgb(var(--success-rgb) / 0.06)' }}>
-                                            <code className="text-success">{ex.fix}</code>
-                                        </pre>
-                                    </div>
-                                </div>
+                    {/* On phones the answer sticks above the tree, so a tap shows its result. */}
+                    <section aria-live="polite" className="sticky top-14 lg:top-24 z-10 min-w-0 py-4 lg:py-0 bg-background-dark">
+                        <h2 className="font-mono text-2xl lg:text-4xl font-medium text-on-surface break-words"><bdi>{selected}</bdi></h2>
+                        <p className="mt-2 text-lg lg:text-xl text-on-surface">{path.at(-1)?.description}</p>
+                        <h3 className="mt-4 lg:mt-10 mb-3 font-bold text-on-surface">מי תופס אותה, מהמדויק לכללי</h3>
+                        <ol dir="ltr" className="flex flex-wrap lg:flex-col items-start gap-1.5">
+                            {catchers.map((node, i) => (
+                                <li key={node.name} className={`px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-lg font-mono text-sm lg:text-base ${i === 0 ? "bg-primary text-on-primary" : "bg-primary/20 text-on-surface"}`}>
+                                    <span className="hidden lg:inline">except </span>{node.name}<span className="hidden lg:inline">:</span>
+                                </li>
                             ))}
-                        </div>
+                        </ol>
                     </section>
-
-                    {/* Back Link */}
-                    <div className="text-center mt-10">
-                        <Link href="/" className="text-on-surface-variant hover:text-primary transition-colors text-sm">
-                            ← חזרה לדף הבית
-                        </Link>
-                    </div>
                 </div>
+
+                <section className="mt-20">
+                    <h2 className="font-display text-3xl lg:text-4xl font-bold text-on-surface">הסדר קובע</h2>
+                    <p className="mt-2 mb-6 text-lg text-on-surface-variant">פייתון עוצר ב־except הראשון שמתאים. אותו קוד, סדר הפוך, פלט אחר.</p>
+                    <div className="grid lg:grid-cols-2 gap-2">
+                        {orderExamples.map((o) => (
+                            <div key={o.title} className="min-w-0 p-5 sm:p-7 rounded-xl bg-[var(--surface-container)]">
+                                <h3 className="font-display text-2xl font-bold text-on-surface mb-4">{o.title}</h3>
+                                <CodeLines code={o.code} />
+                                <p className="mt-4 text-on-surface">מודפס: <strong>{o.output}</strong></p>
+                                <p className="mt-2 text-on-surface-variant max-w-[58ch]">{o.text}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="mt-20">
+                    <h2 className="font-display text-3xl lg:text-4xl font-bold text-on-surface mb-4">חריגות נפוצות ואיך מטפלים בהן</h2>
+                    <ul>
+                        {commonExamples.map((ex) => (
+                            <li key={ex.exception} className="py-7 border-t border-border-dark grid lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1fr)] items-start gap-4 lg:gap-6">
+                                <h3 className="font-mono text-lg text-on-surface"><bdi>{ex.exception}</bdi></h3>
+                                <div className="min-w-0">
+                                    <h4 className="mb-2 flex items-center gap-2 text-error font-bold"><X aria-hidden="true" className="w-4 h-4" /> גורם לשגיאה</h4>
+                                    <CodeLines code={ex.code} className="text-sm leading-7" />
+                                </div>
+                                <div className="min-w-0">
+                                    <h4 className="mb-2 flex items-center gap-2 text-info font-bold"><Check aria-hidden="true" className="w-4 h-4" /> פתרון</h4>
+                                    <CodeLines code={ex.fix} className="text-sm leading-7" />
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             </main>
         </div>
     );

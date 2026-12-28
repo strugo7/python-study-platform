@@ -13,21 +13,21 @@ export const module5Steps: SimStepState[] = [
         callStack: ['global'],
     },
     {
-        lineNumber: 11,
+        lineNumber: 13,
         variables: [],
         output: [],
         description: 'הגדרת פונקציה calculate_average(grades) — מחשבת ממוצע רשימה',
         callStack: ['global'],
     },
     {
-        lineNumber: 15,
+        lineNumber: 17,
         variables: [],
         output: [],
         description: 'הגדרת פונקציה get_all_averages(gradebook) — ממוצע לכל סטודנט',
         callStack: ['global'],
     },
     {
-        lineNumber: 22,
+        lineNumber: 24,
         variables: [],
         output: [],
         description: 'הגדרת פונקציה get_top_students(gradebook, threshold) — מחזירה מצטיינים',
@@ -35,14 +35,14 @@ export const module5Steps: SimStepState[] = [
     },
     // --- Execution: gb = create_gradebook() ---
     {
-        lineNumber: 30,
+        lineNumber: 33,
         variables: [],
         output: [],
         description: 'קוראים ל-create_gradebook() — נכנסים לפונקציה',
         callStack: ['global', 'create_gradebook()'],
     },
     {
-        lineNumber: 5,
+        lineNumber: 11,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', isNew: true, pointsTo: '0xA200' },
         ],
@@ -61,7 +61,7 @@ export const module5Steps: SimStepState[] = [
     },
     // --- Execution: print('ממוצעים:', get_all_averages(gb)) ---
     {
-        lineNumber: 31,
+        lineNumber: 34,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
         ],
@@ -79,7 +79,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 17,
+        lineNumber: 19,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
             { name: 'averages', value: 'dict[0]', type: 'dict', address: '0x4F01', isNew: true, scope: 'local', pointsTo: '0xA300' },
@@ -99,7 +99,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 18,
+        lineNumber: 20,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
             { name: 'averages', value: 'dict[1]', type: 'dict', address: '0x4F01', changed: true, scope: 'local', pointsTo: '0xA300' },
@@ -120,7 +120,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 18,
+        lineNumber: 20,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
             { name: 'averages', value: 'dict[2]', type: 'dict', address: '0x4F01', changed: true, scope: 'local', pointsTo: '0xA300' },
@@ -141,7 +141,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 18,
+        lineNumber: 20,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
             { name: 'averages', value: 'dict[3]', type: 'dict', address: '0x4F01', changed: true, scope: 'local', pointsTo: '0xA300' },
@@ -162,7 +162,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 31,
+        lineNumber: 34,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
         ],
@@ -181,7 +181,7 @@ export const module5Steps: SimStepState[] = [
     },
     // --- Execution: print('מצטיינים:', get_top_students(gb)) ---
     {
-        lineNumber: 32,
+        lineNumber: 35,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
         ],
@@ -199,7 +199,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 25,
+        lineNumber: 28,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
             { name: 'top', value: 'list[1]', type: 'list', address: '0x4F01', isNew: true, scope: 'local', pointsTo: '0xA400' },
@@ -219,7 +219,7 @@ export const module5Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 32,
+        lineNumber: 35,
         variables: [
             { name: 'gb', value: 'dict[3]', type: 'dict', address: '0x4F00', pointsTo: '0xA200' },
         ],

@@ -22,7 +22,7 @@ export const module3Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 3,
+        lineNumber: 4,
         variables: [
             { name: 'shopping_list', value: 'list[4]', type: 'list', address: '0x4F00', changed: true, pointsTo: '0xA100' },
         ],
@@ -33,7 +33,7 @@ export const module3Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 5,
+        lineNumber: 7,
         variables: [
             { name: 'shopping_list', value: 'list[3]', type: 'list', address: '0x4F00', changed: true, pointsTo: '0xA100' },
         ],
@@ -44,7 +44,7 @@ export const module3Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 7,
+        lineNumber: 10,
         variables: [
             { name: 'shopping_list', value: 'list[3]', type: 'list', address: '0x4F00', changed: true, pointsTo: '0xA100' },
         ],
@@ -55,7 +55,7 @@ export const module3Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 9,
+        lineNumber: 12,
         variables: [
             { name: 'shopping_list', value: 'list[3]', type: 'list', address: '0x4F00', pointsTo: '0xA100' },
         ],
@@ -66,7 +66,7 @@ export const module3Steps: SimStepState[] = [
         ],
     },
     {
-        lineNumber: 10,
+        lineNumber: 13,
         variables: [
             { name: 'shopping_list', value: 'list[3]', type: 'list', address: '0x4F00', pointsTo: '0xA100' },
         ],

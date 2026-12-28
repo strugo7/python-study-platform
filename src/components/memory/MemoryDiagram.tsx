@@ -27,13 +27,13 @@ export default function MemoryDiagram({ objects }: { objects: MemoryObject[] }) 
                         return (
                             <motion.li
                                 key={object.names[0]}
-                                className="flex items-center w-max"
+                                className="flex items-center"
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.25 }}
                             >
-                                <span className="flex flex-col font-mono text-base" style={{ gap: GAP }}>
+                                <span className="shrink-0 flex flex-col font-mono text-base" style={{ gap: GAP }}>
                                     {object.names.map((name) => (
                                         <span
                                             key={name}
@@ -71,7 +71,7 @@ export default function MemoryDiagram({ objects }: { objects: MemoryObject[] }) 
                                     <circle cx={ARROW_W - 9} cy={height / 2} r={4.5} fill="currentColor" stroke="none" />
                                 </svg>
 
-                                <span className="flex gap-1 font-mono text-base">
+                                <span className="flex flex-wrap gap-1 font-mono text-base">
                                     {object.cells.length === 0 && (
                                         <span className="flex items-center h-11 px-3 rounded-md border border-dashed border-outline-variant text-on-surface-variant text-sm">
                                             {object.type}()
@@ -104,7 +104,7 @@ export default function MemoryDiagram({ objects }: { objects: MemoryObject[] }) 
             </ul>
             {hasInnerSharing && (
                 <p className="mt-4 text-sm text-on-surface-variant">
-                    התאים הצהובים הם אותו אובייקט פנימי בזיכרון, ולכן שינוי באחד נראה גם בשני.
+                    התאים המודגשים הם אותו אובייקט פנימי בזיכרון, ולכן שינוי באחד נראה גם בשני.
                 </p>
             )}
         </div>

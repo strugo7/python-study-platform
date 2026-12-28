@@ -1,8 +1,7 @@
-"use client";
-
 import Header from "@/components/Header";
-import Link from "next/link";
-import { Boxes, Table2, RefreshCw, CircleSlash, TriangleAlert, Check, X, Lightbulb } from "lucide-react";
+import CodeLines from "@/components/CodeLines";
+import MemoryDiagram, { type MemoryObject } from "@/components/memory/MemoryDiagram";
+import { fixCodeDirection } from "@/utils/bidi";
 
 // Data types information
 const dataTypes = [
@@ -160,179 +159,156 @@ const operationsTable = [
     { type: "Set", operation: "- (Difference)", example: "{1,2} - {2}", result: "{1}", explanation: "מחזיר איברים שנמצאים רק בראשונה", mutable: false },
 ];
 
+const typeRows = (name: string) => operationsTable.filter((row) => row.type.toLowerCase() === name);
+
+const one = (names: string[], value: string, isNew = false): MemoryObject => ({ names, type: "", cells: [{ value, isNew }] });
+
+/** How a value of each type sits in memory. */
+const pictures: Record<string, MemoryObject[]> = {
+    int: [one(["x"], "42")],
+    float: [one(["x"], "3.14")],
+    str: [{ names: ["x"], type: "str", cells: [..."hello"].map((c) => ({ value: `'${c}'` })) }],
+    bool: [one(["x"], "True")],
+    list: [{ names: ["x"], type: "list", cells: ["1", "2", "3"].map((value) => ({ value })) }],
+    tuple: [{ names: ["x"], type: "tuple", cells: ["1", "2", "3"].map((value) => ({ value })) }],
+    dict: [{ names: ["x"], type: "dict", cells: [{ label: "'a'", value: "1" }, { label: "'b'", value: "2" }] }],
+    set: [{ names: ["x"], type: "set", cells: ["1", "2", "3"].map((value) => ({ value })) }],
+    NoneType: [one(["x"], "None")],
+};
+
+const comparison = [
+    {
+        title: "Mutable: האובייקט עצמו משתנה",
+        code: "a = [1, 2]\nb = a\nb += [3]",
+        objects: [{ names: ["a", "b"], type: "list", cells: [{ value: "1" }, { value: "2" }, { value: "3", isNew: true }] }],
+        text: "שני השמות עדיין מצביעים לאותה רשימה, ולכן גם a רואה את 3.",
+    },
+    {
+        title: "Immutable: נוצר אובייקט חדש",
+        code: "a = (1, 2)\nb = a\nb += (3,)",
+        objects: [
+            { names: ["a"], type: "tuple", cells: [{ value: "1" }, { value: "2" }] },
+            { names: ["b"], type: "tuple", cells: [{ value: "1" }, { value: "2" }, { value: "3", isNew: true }] },
+        ],
+        text: "אי אפשר לשנות טאפל, ולכן b עובר להצביע לטאפל חדש ו־a נשאר כמו שהיה.",
+    },
+];
+
+const Code = ({ children }: { children: string }) => <code dir="auto" className="font-mono text-[0.95em] text-on-surface whitespace-nowrap">{children}</code>;
+const th = "py-3 pe-6 text-start font-bold text-on-surface whitespace-nowrap";
+const td = "py-3 pe-6 align-top text-on-surface-variant";
+
 export default function DataTypesGuide() {
     return (
         <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-1 p-4 md:p-8 overflow-auto">
-                <div className="max-w-5xl mx-auto">
-                    {/* Header */}
-                    <div className="text-center mb-8 md:mb-12">
-                        <h1 className="font-display text-2xl md:text-4xl font-black mb-3 text-on-surface">מילון טיפוסי נתונים</h1>
-                        <p className="text-on-surface-variant text-sm md:text-lg">כל מה שצריך לדעת על טיפוסי נתונים בפייתון</p>
-                    </div>
+            <main className="flex-1 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 lg:pt-14 pb-16">
+                <h1 className="font-display text-5xl lg:text-7xl font-black leading-none text-on-surface">טיפוסי נתונים</h1>
+                <p className="mt-4 text-lg text-on-surface-variant max-w-[60ch]">השאלה הכי חשובה על כל טיפוס: כשמשנים אותו, האובייקט עצמו משתנה או שנוצר אחד חדש?</p>
 
-                    {/* Data Types Grid */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <Boxes aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> טיפוסי הנתונים העיקריים
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                            {dataTypes.map((dt) => (
-                                <div
-                                    key={dt.name}
-                                    className="rounded-2xl p-5 md:p-6 card-hover ghost-border"
-                                    style={{ background: 'var(--surface-container)' }}
-                                >
-                                    <div className="flex items-center justify-between mb-3">
-                                        <h3 className="font-display text-lg md:text-xl font-bold text-primary">{dt.name}</h3>
-                                        <span className={`text-xs px-2.5 py-1 rounded-full ${dt.mutable ? 'text-warning' : 'text-info'}`}
-                                              style={{ background: dt.mutable ? 'rgb(var(--warning-rgb) / 0.12)' : 'rgb(var(--info-rgb) / 0.12)' }}>
-                                            {dt.mutable ? 'Mutable' : 'Immutable'}
-                                        </span>
-                                    </div>
-                                    <p className="text-lg font-medium text-on-surface mb-2">{dt.hebrewName}</p>
-                                    <p className="text-on-surface-variant text-sm mb-4">{dt.description}</p>
+                <div className="mt-10 grid lg:grid-cols-2 gap-2">
+                    {comparison.map((c) => (
+                        <section key={c.title} className="min-w-0 p-5 sm:p-7 rounded-xl bg-[var(--surface-container)]">
+                            <h2 className="font-display text-2xl font-bold text-on-surface mb-4">{c.title}</h2>
+                            <CodeLines code={c.code} />
+                            <div className="mt-6 min-h-32"><MemoryDiagram objects={c.objects} /></div>
+                            <p className="mt-4 text-on-surface">{c.text}</p>
+                        </section>
+                    ))}
+                </div>
 
-                                    <div className="mb-3">
-                                        <p className="text-xs text-on-surface-variant/60 mb-1.5 tracking-widest uppercase">דוגמאות:</p>
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {dt.examples.map((ex, i) => (
-                                                <code key={i} className="text-xs px-2 py-1 rounded text-on-surface" style={{ background: 'var(--surface-container-lowest)' }}>{ex}</code>
-                                            ))}
-                                        </div>
-                                    </div>
+                <nav aria-label="קפיצה לטיפוס" className="sticky top-14 z-30 mt-14 -mx-5 px-5 sm:mx-0 sm:px-0 py-3 bg-background-dark border-b border-border-dark">
+                    <ul className="flex gap-1 overflow-x-auto" dir="ltr">
+                        {dataTypes.map((dt) => (
+                            <li key={dt.name}>
+                                <a href={`#${dt.name}`} className="block px-4 py-2.5 rounded-lg font-mono text-on-surface hover:bg-primary hover:text-on-primary transition-colors">{dt.name}</a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
 
-                                    <div className="mb-3">
-                                        <p className="text-xs text-on-surface-variant/60 mb-1.5 tracking-widest uppercase">פעולות:</p>
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {dt.operations.map((op, i) => (
-                                                <span key={i} className="text-xs text-primary px-2 py-0.5 rounded" style={{ background: 'rgb(var(--primary-rgb) / 0.1)' }}>{op}</span>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {dt.notes && (
-                                        <p className="flex items-start gap-1.5 text-xs text-warning p-2.5 rounded-lg" style={{ background: 'rgb(var(--warning-rgb) / 0.08)' }}>
-                                            <TriangleAlert aria-hidden="true" className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                                            <span>{dt.notes}</span>
-                                        </p>
-                                    )}
-                                </div>
-                            ))}
+                {dataTypes.map((dt) => (
+                    <section key={dt.name} id={dt.name} className="scroll-mt-32 py-12 border-b border-border-dark grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-8 lg:gap-14">
+                        <div className="min-w-0">
+                            <h2 className="flex flex-wrap items-baseline gap-x-4 font-display text-on-surface">
+                                <bdi className="text-4xl lg:text-5xl font-black">{dt.name}</bdi>
+                                {dt.hebrewName !== dt.name && <span className="text-xl">{dt.hebrewName}</span>}
+                            </h2>
+                            <p className="mt-3 text-lg text-on-surface">{dt.description}, <span className={dt.mutable ? "text-primary font-bold" : "text-info font-bold"}>{dt.mutable ? "Mutable" : "Immutable"}</span></p>
+                            <div className="mt-6"><MemoryDiagram objects={pictures[dt.name]} /></div>
+                            <p className="mt-6 text-on-surface max-w-[48ch]">{fixCodeDirection(dt.notes)}</p>
                         </div>
-                    </section>
-
-                    {/* Comprehensive Operations Table */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <Table2 aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> טבלת פעולות מקיפה
-                        </h2>
-                        <p className="text-on-surface-variant mb-5 text-sm">כל הפעולות החשובות לפי טיפוס - מתוך חומרי המרצה</p>
-                        <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-container)' }}>
-                            <table className="w-full text-xs md:text-sm">
-                                <thead>
-                                    <tr style={{ background: 'rgb(var(--primary-rgb) / 0.08)' }}>
-                                        <th className="p-3 md:p-4 text-right font-bold text-primary">טיפוס</th>
-                                        <th className="p-3 md:p-4 text-right font-bold text-on-surface">פעולה</th>
-                                        <th className="p-3 md:p-4 text-right font-bold text-on-surface">דוגמה</th>
-                                        <th className="p-3 md:p-4 text-right font-bold text-on-surface">תוצאה</th>
-                                        <th className="p-3 md:p-4 text-right font-bold text-on-surface hidden md:table-cell">הסבר</th>
-                                        <th className="p-3 md:p-4 text-center font-bold text-on-surface">Mutable?</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {operationsTable.map((row, i) => {
-                                        const isFirstOfType = i === 0 || operationsTable[i - 1].type !== row.type;
-                                        return (
-                                            <tr key={i}
-                                                className="transition-colors hover:bg-surface-container-high"
-                                                style={{
-                                                    background: isFirstOfType ? 'var(--surface-container-low)' : undefined,
-                                                    borderTop: '1px solid rgb(var(--outline-rgb) / 0.15)',
-                                                }}>
-                                                <td className="p-3 md:p-4">
-                                                    {isFirstOfType && (
-                                                        <code className="text-primary font-bold">{row.type}</code>
-                                                    )}
-                                                </td>
-                                                <td className="p-3 md:p-4"><code className="text-info">{row.operation}</code></td>
-                                                <td className="p-3 md:p-4"><code className="text-success text-xs">{row.example}</code></td>
-                                                <td className="p-3 md:p-4"><code className="text-warning">{row.result}</code></td>
-                                                <td className="p-3 md:p-4 text-on-surface-variant text-xs hidden md:table-cell">{row.explanation}</td>
-                                                <td className="p-3 md:p-4 text-center">
-                                                    {row.mutable ? (
-                                                        <Check aria-label="כן" className="w-4 h-4 inline-block text-success" />
-                                                    ) : (
-                                                        <X aria-label="לא" className="w-4 h-4 inline-block text-error" />
-                                                    )}
-                                                </td>
+                        <div className="min-w-0">
+                            <h3 className="font-bold text-on-surface mb-2">כותבים את זה כך</h3>
+                            <ul className="flex flex-wrap gap-2" dir="ltr">
+                                {dt.examples.map((ex) => <li key={ex} className="px-3 py-1.5 rounded-md bg-surface-container-lowest"><Code>{ex}</Code></li>)}
+                            </ul>
+                            <h3 className="font-bold text-on-surface mt-6 mb-2">פעולות</h3>
+                            <ul className="flex flex-wrap gap-2" dir="ltr">
+                                {dt.operations.map((op) => <li key={op} className="px-3 py-1.5 rounded-md bg-surface-container-high"><Code>{op}</Code></li>)}
+                            </ul>
+                            {typeRows(dt.name).length > 0 && (
+                                <div className="mt-6 overflow-x-auto">
+                                    <table className="w-full text-[15px]">
+                                        <thead>
+                                            <tr>
+                                                <th className={th}>דוגמה</th>
+                                                <th className={th}>תוצאה</th>
+                                                <th className={th}>מה קורה</th>
+                                                {dt.mutable && <th className={th}>האובייקט המקורי</th>}
                                             </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div className="mt-4 flex gap-4 text-xs text-on-surface-variant">
-                            <span className="inline-flex items-center gap-1.5"><Check aria-hidden="true" className="w-4 h-4 text-success" /> Mutable = משנה את האובייקט המקורי</span>
-                            <span className="inline-flex items-center gap-1.5"><X aria-hidden="true" className="w-4 h-4 text-error" /> Immutable = יוצר אובייקט חדש</span>
+                                        </thead>
+                                        <tbody>
+                                            {typeRows(dt.name).map((row) => (
+                                                <tr key={row.operation} className="border-t border-border-dark">
+                                                    <td className={td}><Code>{row.example}</Code></td>
+                                                    <td className={td}><Code>{row.result}</Code></td>
+                                                    <td className={`${td} min-w-56`}>{row.explanation}</td>
+                                                    {dt.mutable && <td className={`${td} whitespace-nowrap ${row.mutable ? "text-primary" : ""}`}>{row.mutable ? "משתנה" : "לא משתנה"}</td>}
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
                         </div>
                     </section>
+                ))}
 
-                    {/* Type Conversions */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <RefreshCw aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> המרות בין טיפוסים
-                        </h2>
-                        <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-container)' }}>
-                            <table className="w-full text-sm">
+                <div className="mt-14 grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-start gap-12 lg:gap-14">
+                    <section className="min-w-0">
+                        <h2 className="font-display text-3xl font-bold text-on-surface mb-4">המרות בין טיפוסים</h2>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-[15px]">
                                 <thead>
-                                    <tr style={{ background: 'var(--surface-container-high)' }}>
-                                        <th className="p-3 text-right text-on-surface font-bold">מ-</th>
-                                        <th className="p-3 text-right text-on-surface font-bold">ל-</th>
-                                        <th className="p-3 text-right text-on-surface font-bold">פונקציה</th>
-                                        <th className="p-3 text-right text-on-surface font-bold">תוצאה</th>
-                                        <th className="p-3 text-right text-on-surface font-bold">הערה</th>
-                                    </tr>
+                                    <tr><th className={th}>מטיפוס</th><th className={th}>לטיפוס</th><th className={th}>קוד</th><th className={th}>תוצאה</th><th className={th}>לשים לב</th></tr>
                                 </thead>
                                 <tbody>
-                                    {conversionTable.map((row, i) => (
-                                        <tr key={i} className="hover:bg-surface-container-high transition-colors" style={{ borderTop: '1px solid rgb(var(--outline-rgb) / 0.15)' }}>
-                                            <td className="p-3"><code className="text-info">{row.from}</code></td>
-                                            <td className="p-3"><code className="text-success">{row.to}</code></td>
-                                            <td className="p-3"><code className="text-primary">{row.func}</code></td>
-                                            <td className="p-3"><code className="text-on-surface">{row.result}</code></td>
-                                            <td className="p-3 text-warning text-xs">{row.warning}</td>
+                                    {conversionTable.map((row) => (
+                                        <tr key={row.func} className="border-t border-border-dark">
+                                            <td className={td}><Code>{row.from}</Code></td>
+                                            <td className={td}><Code>{row.to}</Code></td>
+                                            <td className={td}><Code>{row.func}</Code></td>
+                                            <td className={td}><Code>{row.result}</Code></td>
+                                            <td className={`${td} min-w-44`}>{row.warning}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
                         </div>
                     </section>
-
-                    {/* Falsy Values */}
-                    <section className="mb-10 md:mb-14">
-                        <h2 className="font-display text-xl md:text-2xl font-bold mb-5 md:mb-7 flex items-center gap-2 text-on-surface">
-                            <CircleSlash aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary shrink-0" /> ערכי Falsy
-                        </h2>
-                        <p className="text-on-surface-variant mb-5">ערכים אלו נחשבים כ-False בתנאי if:</p>
-                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-                            {falsyValues.map((fv, i) => (
-                                <div key={i} className="rounded-xl p-4 text-center ghost-border" style={{ background: 'var(--surface-container-high)' }}>
-                                    <code className="text-lg font-bold text-error">{fv.value}</code>
-                                    <p className="text-xs text-on-surface-variant mt-1">{fv.type}</p>
-                                </div>
+                    <section className="min-w-0">
+                        <h2 className="font-display text-3xl font-bold text-on-surface mb-4">מה נחשב False</h2>
+                        <p className="mb-5 text-on-surface-variant">רק הערכים האלה. כל ערך אחר נחשב True בתנאי.</p>
+                        <ul className="grid grid-cols-3 gap-1.5">
+                            {falsyValues.map((fv) => (
+                                <li key={fv.value} className="p-4 rounded-lg bg-[var(--surface-container)]">
+                                    <bdi dir="ltr" className="block font-mono text-lg text-on-surface">{fv.value}</bdi>
+                                    <span className="text-sm text-on-surface-variant">{fv.type}</span>
+                                </li>
                             ))}
-                        </div>
-                        <p className="flex items-center gap-1.5 text-sm text-on-surface-variant mt-4"><Lightbulb aria-hidden="true" className="w-4 h-4 text-primary shrink-0" /> כל ערך אחר נחשב Truthy (True)</p>
+                        </ul>
                     </section>
-
-                    {/* Back Link */}
-                    <div className="text-center mt-10">
-                        <Link href="/" className="text-on-surface-variant hover:text-primary transition-colors text-sm">
-                            ← חזרה לדף הבית
-                        </Link>
-                    </div>
                 </div>
             </main>
         </div>

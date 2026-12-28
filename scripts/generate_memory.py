@@ -1,4 +1,4 @@
-"""Build src/data/memoryStates.json: what every variable points to when a practice question's code ends.
+"""Build src/data/memoryStates.json: what every variable points to when a question's code ends.
 
 Runs each question's code with real Python, so the pictures can't drift from the language.
 Re-run after editing questions:  python3 scripts/generate_memory.py
@@ -7,12 +7,17 @@ import contextlib
 import io
 import json
 import re
+import signal
+import subprocess
 import types
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "src" / "data"
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parent / "src" / "data"
 # Code that waits for input, touches files or imports modules is not run.
 UNSAFE = re.compile(r"\b(input|open|import|eval|exec)\b")
+# The picture would contradict the answer marked in the data; the marked answers need a decision first.
+DISPUTED = {"timed:12", "bank:7", "exam4:14", "exam7:3"}
 HIDDEN = (types.FunctionType, type, types.ModuleType, map, filter, zip, types.GeneratorType)
 CONTAINERS = (list, tuple, dict, set, frozenset)
 
@@ -22,9 +27,11 @@ def is_instance(value):
 
 
 def short(value):
+    if isinstance(value, types.FunctionType):
+        return value.__name__ if value.__name__ != "<lambda>" else "lambda"
     if is_instance(value):
         return type(value).__name__
-    if isinstance(value, (list, tuple)) and any(is_instance(v) for v in value):
+    if isinstance(value, (list, tuple)) and any(is_instance(v) or callable(v) for v in value):
         return "[" + ", ".join(short(v) for v in value) + "]"
     return repr(value)
 
@@ -47,6 +54,8 @@ def snapshot(code):
     with contextlib.redirect_stdout(io.StringIO()):
         try:
             exec(code, env)
+        except TimeoutError:
+            raise
         except Exception:
             pass  # Some questions end in an error on purpose; show memory as it was then.
 
@@ -82,17 +91,33 @@ def snapshot(code):
     return result
 
 
+def stop(*_):
+    raise TimeoutError
+
+
 def main():
+    signal.signal(signal.SIGALRM, stop)
     curriculum = json.loads((ROOT / "curriculum.json").read_text(encoding="utf-8"))["curriculum"]
+    questions = [
+        question
+        for module in curriculum["modules"]
+        for question in (module.get("practice_questions") or []) + (module.get("exam_prep_questions") or [])
+    ]
+    questions += json.loads(subprocess.check_output(["node", str(SCRIPTS / "dump_exams.cjs")]))
     states = {}
-    for module in curriculum["modules"]:
-        for question in (module.get("practice_questions") or []) + (module.get("exam_prep_questions") or []):
-            code = question.get("code")
-            if not code or UNSAFE.search(code):
-                continue
+    for question in questions:
+        code = question.get("code")
+        if not code or UNSAFE.search(code) or question["id"] in DISPUTED:
+            continue
+        try:
+            signal.setitimer(signal.ITIMER_REAL, 1)  # some questions loop forever on purpose
             memory = snapshot(code)
-            if memory:
-                states[question["id"]] = memory
+        except TimeoutError:
+            continue
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        if memory:
+            states[question["id"]] = memory
     out = ROOT / "memoryStates.json"
     out.write_text(json.dumps(states, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(states)} memory states written to {out.name}")
